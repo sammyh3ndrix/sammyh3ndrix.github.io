@@ -556,6 +556,8 @@ section { scroll-margin-top: 64px; }
 /* ============ Activity ============ */
 .activity { padding-top: clamp(56px, 8vw, 96px); padding-bottom: clamp(56px, 8vw, 96px); border-top: var(--bw) solid var(--line); }
 .activity-sub { color: var(--muted); font-size: 18px; margin-top: 16px; max-width: 52ch; }
+.activity-note { color: var(--muted); font-size: 15px; margin-top: 10px; max-width: 60ch; padding-left: 12px; border-left: 2px solid var(--accent); }
+.activity-note a { color: inherit; text-underline-offset: 3px; }
 .activity-stats {
   display: flex; flex-wrap: wrap; gap: 16px 56px;
   margin-top: 36px;
