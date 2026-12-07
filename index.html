@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sammyh3ndrix — Projects</title>
+  <meta name="description" content="Portfolio of projects in DevOps, infrastructure and security." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="handle" href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">sammyh3ndrix</a>
+    <nav>
+      <a href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Projects</h1>
+      <p>DevOps, infrastructure and security work. Use the arrows, swipe, or click a card to look closer.</p>
+    </section>
+
+    <section class="carousel" aria-roledescription="carousel" aria-label="Projects">
+      <button class="nav prev" aria-label="Previous project">&#8249;</button>
+      <div class="track" id="track"></div>
+      <button class="nav next" aria-label="Next project">&#8250;</button>
+    </section>
+
+    <div class="dots" id="dots" role="tablist" aria-label="Choose project"></div>
+    <p class="counter" id="counter" aria-live="polite"></p>
+  </main>
+
+  <script src="projects.js"></script>
+  <script src="carousel.js"></script>
+</body>
+</html>
