@@ -1,6 +1,15 @@
 // Your projects. One entry = one card in the carousel.
 // To give a project its own page later, set `link` to that page (e.g. "projects/music-app/").
+// Optional `cta` sets the link text on the card (default: "Open on GitHub" or "Open project").
 const PROJECTS = [
+  {
+    title: "Kofi",
+    category: "Fintech startup",
+    description: "AI-powered executive financial reporting for multi-location businesses. Connects to accounting systems and turns the books into board-ready reports, traced back to the source.",
+    tech: ["TypeScript", "Next.js", "PostgreSQL", "Claude AI agents", "QuickBooks", "Xero"],
+    link: "https://kofi.emekahq.com",
+    cta: "Visit kofi.emekahq.com",
+  },
   {
     title: "K8s GitOps Platform",
     category: "DevOps",

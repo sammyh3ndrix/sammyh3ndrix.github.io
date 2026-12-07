@@ -37,7 +37,7 @@
     a.querySelector("h3").textContent = p.title;
     a.querySelector("p").textContent = p.description;
     a.querySelector(".tech").textContent = p.tech.join(", ");
-    a.querySelector(".cta").textContent = p.link.includes("github.com") ? "Open on GitHub" : "Open project";
+    a.querySelector(".cta").textContent = p.cta || (p.link.includes("github.com") ? "Open on GitHub" : "Open project");
 
     // In a carousel, clicking a side card brings it to the centre instead of opening it.
     a.addEventListener("click", e => {
