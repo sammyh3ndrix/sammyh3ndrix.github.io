@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Samuel Onuoha | Infrastructure and security projects</title>
-  <meta name="description" content="Infrastructure, DevOps and security projects by Samuel Onuoha (sammyh3ndrix)." />
+  <title>Samuel Onuoha</title>
+  <meta name="description" content="Samuel Onuoha: data center operations engineer at AWS, co-founder and lead software engineer at Emeka (Kofi). Infrastructure, security and AI work." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -28,6 +28,7 @@
       <a class="handle" href="#about">sammyh3ndrix</a>
     </div>
     <div class="top-right">
+      <a class="top-link" href="https://www.linkedin.com/in/sam-onuoha/" target="_blank" rel="noopener">LinkedIn</a>
       <a class="top-link" href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">GitHub</a>
       <div class="theme-picker">
         <button class="icon-btn theme-btn" id="theme-btn" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu">
@@ -47,6 +48,7 @@
     <button class="icon-btn drawer-close" id="drawer-close" aria-label="Close menu">&times;</button>
     <ul>
       <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -60,11 +62,11 @@
       <div class="about-body">
         <div class="about-text">
           <!-- EDIT ME: replace this with your own words. -->
-          <p class="lede">I build and secure infrastructure: Kubernetes platforms, Linux and Windows Server labs, vulnerability scanning and incident response.</p>
-          <p>Each project below links to its code. Some will get their own pages as they grow.</p>
+          <p class="lede">I keep GPU and HPC infrastructure running at AWS, and I build Kofi, an AI financial reporting platform, as co-founder and lead engineer of Emeka.</p>
+          <p>Before that I automated ServiceNow for a national telecom client, did security work at INVIDI, and ran IT for a law firm. I have a B.S. from Rowan University and I'm working on an M.S. in Cybersecurity there.</p>
           <div class="actions">
-            <a class="btn primary" href="#projects">See projects</a>
-            <a class="btn" href="#contact">Contact</a>
+            <a class="btn primary" href="#experience">Experience</a>
+            <a class="btn" href="#projects">Projects</a>
           </div>
         </div>
         <div class="photo">
@@ -73,6 +75,125 @@
           <span class="photo-placeholder" aria-hidden="true">S</span>
         </div>
       </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="experience">
+     <div class="wrap">
+      <h2>Experience</h2>
+
+      <ol class="roles">
+        <li class="role">
+          <p class="when">Jul 2026 to now<span>Philadelphia, PA</span></p>
+          <div>
+            <h3>Data Center Operations Engineer III</h3>
+            <p class="org">Amazon Web Services, HPC Cloud Infrastructure</p>
+            <ul>
+              <li>Diagnose hardware and systems across hyperscale production environments held to 99.99% uptime.</li>
+              <li>Service GPU compute for ML and HPC workloads: AI accelerator racks, high-bandwidth interconnects, compute-node repair, PCIe link vetting, liquid cooling and power.</li>
+              <li>Built Python and Bash triage automation that cut incident triage time by 25%.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="role">
+          <p class="when">Nov 2025 to now<span>New York, NY</span></p>
+          <div>
+            <h3>Co-founder and Lead Software Engineer</h3>
+            <p class="org">Emeka, Inc., maker of <a href="https://kofi.emekahq.com" target="_blank" rel="noopener">Kofi</a></p>
+            <ul>
+              <li>Designed Kofi's end-to-end architecture: Next.js front end, Node and Express services, PostgreSQL, and accounting integrations with QuickBooks and NetSuite.</li>
+              <li>Built multi-tenant data isolation with Postgres row-level security, and race-safe writes with atomic compare-and-swap transactions.</li>
+              <li>Built Corvyx, an AI financial-analyst agent on the Claude API that checks every figure against its source before a user sees it.</li>
+              <li>Moved long-running report generation onto a Redis and BullMQ job queue. Deployed on Vercel and Railway with Clerk SSO and role-based access.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="role">
+          <p class="when">Mar 2025 to Nov 2025<span>New York, NY</span></p>
+          <div>
+            <h3>ServiceNow JavaScript Developer and Technical Project Consultant</h3>
+            <p class="org">NETbuilder</p>
+            <ul>
+              <li>Automated reconciliation of orphaned assets in a 200,000-asset CMDB for a national telecom client, with owner notification and remediation workflows. Cut manual work by 40%.</li>
+              <li>Main point of contact for client ServiceNow work: requirements, UAT, documentation, demos and training.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="role">
+          <p class="when">May 2024 to Sep 2024<span>Princeton, NJ</span></p>
+          <div>
+            <h3>Cybersecurity Intern</h3>
+            <p class="org">INVIDI Technologies</p>
+            <ul>
+              <li>Rolled out CrowdStrike Falcon EDR company-wide and monitored 400+ devices, improving threat detection speed by 15%.</li>
+              <li>Wrote and updated 50+ security policies and procedures.</li>
+              <li>Ran monthly phishing campaigns that led to a 25% drop in reported phishing attacks.</li>
+              <li>Found and closed 30 security risks through vulnerability assessments, and helped secure CI/CD pipelines.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="role">
+          <p class="when">May 2023 to Sep 2023<span>East Brunswick, NJ</span></p>
+          <div>
+            <h3>IT System Administrator</h3>
+            <p class="org">ELM Home &amp; Building Solutions</p>
+            <ul>
+              <li>Led the MDM migration from Jamf Pro to MaaS360 for 1,000+ devices.</li>
+              <li>Tier 2 support for 300+ employees at a 95% SLA. Managed Azure, Active Directory, VPN and Sophos endpoint protection.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="role">
+          <p class="when">Jan 2021 to Mar 2025<span>Part-time</span></p>
+          <div>
+            <h3>IT Administrator</h3>
+            <p class="org">Law Office of Gertrude Onuoha, P.C.</p>
+            <ul>
+              <li>Ran IT for the firm: accounts and access, onboarding and offboarding, hardware and network support.</li>
+              <li>Owned the security controls protecting sensitive legal data.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+
+      <div class="earlier">
+        <h3>Earlier roles</h3>
+        <ul>
+          <li><span>IT Support Specialist, Matawan-Aberdeen Public Library</span><span>2022</span></li>
+          <li><span>Human Resources Analyst Intern, Rowan University</span><span>2022 to 2023</span></li>
+          <li><span>IT Intern, NJ Career Development Association</span><span>2022</span></li>
+          <li><span>Web Developer Intern, International Students for Christ</span><span>2021</span></li>
+          <li><span>IT Camp Instructor Intern, Boy Scouts of America</span><span>2021</span></li>
+        </ul>
+      </div>
+
+      <div class="creds">
+        <div>
+          <h3>Education</h3>
+          <ul>
+            <li><strong>M.S. Cybersecurity</strong>Rowan University, in progress</li>
+            <li><strong>B.S. Computing and Informatics</strong>Rowan University, Cybersecurity concentration, 2024</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Certifications</h3>
+          <ul class="cert-list">
+            <li>CompTIA Security+</li>
+            <li>ISC2 Certified in Cybersecurity (CC)</li>
+            <li>ITIL 4 Foundation</li>
+            <li>Oracle Cloud Infrastructure Foundations</li>
+            <li>Google IT Support Professional Certificate</li>
+            <li>TryHackMe SOC Level 1</li>
+            <li>CompTIA IT Fundamentals+</li>
+          </ul>
+        </div>
+      </div>
+     </div>
     </section>
 
     <!-- Projects -->
@@ -155,11 +276,12 @@
     <section id="contact" class="contact">
      <div class="wrap">
       <h2>Contact</h2>
-      <p>Hiring, collaborating, or curious about one of these projects? You can find me on GitHub.</p>
+      <p>Hiring, collaborating, or curious about Kofi? Message me on LinkedIn.</p>
       <div class="actions">
-        <a class="btn primary" href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">Open my GitHub</a>
-        <!-- Add more when you're ready, e.g.:
-        <a class="btn" href="https://www.linkedin.com/in/your-name" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn primary" href="https://www.linkedin.com/in/sam-onuoha/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+        <a class="btn" href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">GitHub</a>
+        <!-- Add when ready:
+        <a class="btn" href="resume.pdf">Download résumé</a>
         <a class="btn" href="mailto:you@example.com">Email me</a>
         -->
       </div>
@@ -170,7 +292,10 @@
   <footer class="foot">
     <div class="wrap foot-inner">
       <span>© <span id="year"></span> Samuel Onuoha</span>
-      <a href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">github.com/sammyh3ndrix</a>
+      <span class="foot-links">
+        <a href="https://www.linkedin.com/in/sam-onuoha/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">GitHub</a>
+      </span>
     </div>
   </footer>
 
