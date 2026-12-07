@@ -82,6 +82,25 @@
         <p>Use the arrows, swipe, or click a card to look closer.</p>
       </div>
 
+      <div class="view-controls" id="view-controls">
+        <div class="seg" role="group" aria-label="Layout">
+          <span class="seg-label">Layout</span>
+          <button type="button" data-set="layout" data-value="horizontal">Horizontal</button>
+          <button type="button" data-set="layout" data-value="diagonal">Diagonal</button>
+          <button type="button" data-set="layout" data-value="grid">Grid</button>
+        </div>
+        <div class="seg" role="group" aria-label="Card shape">
+          <span class="seg-label">Shape</span>
+          <button type="button" data-set="shape" data-value="square">Square</button>
+          <button type="button" data-set="shape" data-value="circle">Circle</button>
+        </div>
+        <div class="seg seg-motion" role="group" aria-label="Motion">
+          <span class="seg-label">Motion</span>
+          <button type="button" data-set="motion" data-value="spin">Spin</button>
+          <button type="button" data-set="motion" data-value="slide">Slide</button>
+        </div>
+      </div>
+
       <div class="carousel" aria-roledescription="carousel" aria-label="Projects">
         <button class="nav prev" aria-label="Previous project">&#8249;</button>
         <div class="track" id="track"></div>
