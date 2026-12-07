@@ -99,5 +99,10 @@
   });
 
   window.addEventListener("resize", layout);
+
+  // Place cards instantly on first load; animate only on later moves.
+  track.classList.add("no-anim");
   layout();
+  track.offsetHeight; // apply the positions before turning animations back on
+  track.classList.remove("no-anim");
 })();
