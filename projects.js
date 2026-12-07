@@ -5,8 +5,8 @@ const PROJECTS = [
   {
     title: "Kofi",
     category: "Fintech startup",
-    description: "AI-powered executive financial reporting for multi-location businesses. Connects to accounting systems and turns the books into board-ready reports, traced back to the source.",
-    tech: ["TypeScript", "Next.js", "PostgreSQL", "Claude AI agents", "QuickBooks", "Xero"],
+    description: "AI financial reporting for multi-location businesses. I designed the architecture and built Corvyx, the AI analyst that checks every figure against its source.",
+    tech: ["TypeScript", "Next.js", "PostgreSQL", "Claude API", "BullMQ"],
     link: "https://kofi.emekahq.com",
     cta: "Visit kofi.emekahq.com",
   },
