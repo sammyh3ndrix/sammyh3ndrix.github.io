@@ -29,20 +29,15 @@
     a.rel = "noopener";
     a.innerHTML = `
       <span class="category"></span>
-      <h2></h2>
+      <h3></h3>
       <p></p>
-      <div class="tech"></div>
-      <span class="cta">View on GitHub &rarr;</span>`;
+      <span class="tech"></span>
+      <span class="cta"></span>`;
     a.querySelector(".category").textContent = p.category;
-    a.querySelector("h2").textContent = p.title;
+    a.querySelector("h3").textContent = p.title;
     a.querySelector("p").textContent = p.description;
-    const tech = a.querySelector(".tech");
-    p.tech.forEach(t => {
-      const s = document.createElement("span");
-      s.textContent = t;
-      tech.appendChild(s);
-    });
-    if (!p.link.includes("github.com")) a.querySelector(".cta").innerHTML = "Open project &rarr;";
+    a.querySelector(".tech").textContent = p.tech.join(", ");
+    a.querySelector(".cta").textContent = p.link.includes("github.com") ? "Open on GitHub" : "Open project";
 
     // In a carousel, clicking a side card brings it to the centre instead of opening it.
     a.addEventListener("click", e => {
@@ -103,7 +98,7 @@
         card.tabIndex = 0;
         card.removeAttribute("aria-hidden");
       });
-      counter.textContent = `${n} projects`;
+      counter.textContent = "";
       return;
     }
 
@@ -129,7 +124,7 @@
       card.setAttribute("aria-hidden", p.visible ? "false" : "true");
     });
     dots.forEach((dot, i) => dot.setAttribute("aria-selected", i === active ? "true" : "false"));
-    counter.textContent = `${active + 1} / ${n} — ${PROJECTS[active].title}`;
+    counter.textContent = `${active + 1} of ${n}`;
   }
 
   function go(i) {
@@ -155,10 +150,13 @@
     for (const k in OPTIONS) {
       OPTIONS[k].forEach(v => carousel.classList.toggle(`${k}-${v}`, view[k] === v));
     }
-    section.classList.toggle("is-grid", view.layout === "grid");
+    const grid = view.layout === "grid";
+    section.classList.toggle("is-grid", grid);
     section.querySelectorAll("[data-set]").forEach(b => {
       b.setAttribute("aria-pressed", String(view[b.dataset.set] === b.dataset.value));
+      if (b.dataset.set === "motion") b.disabled = grid;
     });
+    document.getElementById("motion-note").hidden = !grid;
     if (animate) layout(); else withoutAnimation(layout);
   }
 
@@ -173,6 +171,25 @@
       applyView(!gridChange);
     });
   });
+
+  // ---------- Display panel ----------
+  const displayBtn = document.getElementById("display-btn");
+  const panel = document.getElementById("display-panel");
+  function setPanel(open) {
+    panel.hidden = !open;
+    displayBtn.setAttribute("aria-expanded", String(open));
+    if (open) (panel.querySelector('[aria-pressed="true"]') || panel.querySelector("button")).focus();
+  }
+  displayBtn.addEventListener("click", () => setPanel(panel.hidden));
+  document.addEventListener("click", e => {
+    if (!panel.hidden && !e.target.closest(".display")) setPanel(false);
+  });
+  panel.addEventListener("keydown", e => {
+    e.stopPropagation(); // keep arrow keys from moving the carousel while choosing
+    if (e.key === "Escape") { setPanel(false); displayBtn.focus(); }
+  });
+
+  document.getElementById("project-count").textContent = n;
 
   // ---------- Navigation ----------
   document.querySelector(".prev").addEventListener("click", () => go(active - 1));

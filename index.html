@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>sammyh3ndrix — Portfolio</title>
-  <meta name="description" content="Portfolio of projects in DevOps, infrastructure and security." />
+  <title>Sammy | Infrastructure and security projects</title>
+  <meta name="description" content="Infrastructure, DevOps and security projects by Sammy (sammyh3ndrix)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
   <script>
     // Apply the saved theme before the page paints, so it never flashes the wrong colors.
     (function () {
@@ -55,78 +55,124 @@
 
   <main>
     <!-- About -->
-    <section id="about" class="section about">
-      <div class="photo">
-        <!-- Drop a photo named me.jpg in this folder and it shows up here. -->
-        <img src="me.jpg" alt="Photo of me" onerror="this.remove()" />
-        <span class="photo-placeholder" aria-hidden="true">S</span>
-      </div>
-      <div class="about-text">
-        <p class="eyebrow">About</p>
-        <h1>Hi, I'm Sammy.</h1>
-        <!-- EDIT ME: replace this with your own words. -->
-        <p>I build and break infrastructure. My work covers DevOps, Linux and Windows Server administration, and security: GitOps platforms on Kubernetes, vulnerability scanning, centralized logging and incident response.</p>
-        <p>This is where I keep the projects I've built. Each one links to its code, and some will get their own pages as they grow.</p>
-        <div class="about-actions">
-          <a class="btn primary" href="#projects">See my projects</a>
-          <a class="btn" href="#contact">Get in touch</a>
+    <section id="about" class="about wrap">
+      <h1 class="name">Sammy</h1>
+      <div class="about-body">
+        <div class="about-text">
+          <!-- EDIT ME: replace this with your own words. -->
+          <p class="lede">I build and secure infrastructure: Kubernetes platforms, Linux and Windows Server labs, vulnerability scanning and incident response.</p>
+          <p>Each project below links to its code. Some will get their own pages as they grow.</p>
+          <div class="actions">
+            <a class="btn primary" href="#projects">See projects</a>
+            <a class="btn" href="#contact">Contact</a>
+          </div>
+        </div>
+        <div class="photo">
+          <!-- Drop a photo named me.jpg in this folder and it shows up here. -->
+          <img src="me.jpg" alt="Sammy" onerror="this.remove()" />
+          <span class="photo-placeholder" aria-hidden="true">S</span>
         </div>
       </div>
     </section>
 
     <!-- Projects -->
-    <section id="projects" class="section projects">
-      <div class="intro">
-        <p class="eyebrow">Projects</p>
-        <h2>Things I've built</h2>
-        <p>Use the arrows, swipe, or click a card to look closer.</p>
-      </div>
+    <section id="projects" class="projects">
+      <div class="section-head wrap">
+        <h2>Projects <span class="count" id="project-count"></span></h2>
 
-      <div class="view-controls" id="view-controls">
-        <div class="seg" role="group" aria-label="Layout">
-          <span class="seg-label">Layout</span>
-          <button type="button" data-set="layout" data-value="horizontal">Horizontal</button>
-          <button type="button" data-set="layout" data-value="diagonal">Diagonal</button>
-          <button type="button" data-set="layout" data-value="grid">Grid</button>
-        </div>
-        <div class="seg" role="group" aria-label="Card shape">
-          <span class="seg-label">Shape</span>
-          <button type="button" data-set="shape" data-value="square">Square</button>
-          <button type="button" data-set="shape" data-value="circle">Circle</button>
-        </div>
-        <div class="seg seg-motion" role="group" aria-label="Motion">
-          <span class="seg-label">Motion</span>
-          <button type="button" data-set="motion" data-value="spin">Spin</button>
-          <button type="button" data-set="motion" data-value="slide">Slide</button>
+        <div class="display">
+          <button type="button" class="icon-btn display-btn" id="display-btn" aria-expanded="false" aria-controls="display-panel">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="1.6" /><circle cx="7" cy="6" r="2.2" fill="var(--card)" stroke="currentColor" stroke-width="1.6" /><circle cx="13" cy="14" r="2.2" fill="var(--card)" stroke="currentColor" stroke-width="1.6" /></svg>
+            Display
+          </button>
+
+          <div class="display-panel" id="display-panel" role="dialog" aria-label="Display options" hidden>
+            <fieldset>
+              <legend>Layout</legend>
+              <div class="tiles">
+                <button type="button" data-set="layout" data-value="horizontal">
+                  <svg viewBox="0 0 44 28" aria-hidden="true"><rect x="2" y="9" width="8" height="10" /><rect x="15" y="5" width="14" height="18" /><rect x="34" y="9" width="8" height="10" /></svg>
+                  Horizontal
+                </button>
+                <button type="button" data-set="layout" data-value="diagonal">
+                  <svg viewBox="0 0 44 28" aria-hidden="true"><rect x="3" y="1" width="8" height="7" /><rect x="15" y="7" width="14" height="14" /><rect x="33" y="20" width="8" height="7" /></svg>
+                  Diagonal
+                </button>
+                <button type="button" data-set="layout" data-value="grid">
+                  <svg viewBox="0 0 44 28" aria-hidden="true"><rect x="5" y="2" width="10" height="10" /><rect x="17" y="2" width="10" height="10" /><rect x="29" y="2" width="10" height="10" /><rect x="5" y="16" width="10" height="10" /><rect x="17" y="16" width="10" height="10" /><rect x="29" y="16" width="10" height="10" /></svg>
+                  Grid
+                </button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Card shape</legend>
+              <div class="tiles">
+                <button type="button" data-set="shape" data-value="square">
+                  <svg viewBox="0 0 44 28" aria-hidden="true"><rect x="12" y="3" width="20" height="22" rx="2" /></svg>
+                  Square
+                </button>
+                <button type="button" data-set="shape" data-value="circle">
+                  <svg viewBox="0 0 44 28" aria-hidden="true"><circle cx="22" cy="14" r="11" /></svg>
+                  Circle
+                </button>
+              </div>
+            </fieldset>
+            <fieldset class="motion-set">
+              <legend>Motion</legend>
+              <div class="tiles">
+                <button type="button" data-set="motion" data-value="spin">
+                  <svg viewBox="0 0 44 28" aria-hidden="true"><path class="line" d="M30 8a10 10 0 1 0 2 10" /><path class="line" d="M31 3v6h-6" /></svg>
+                  Spin
+                </button>
+                <button type="button" data-set="motion" data-value="slide">
+                  <svg viewBox="0 0 44 28" aria-hidden="true"><path class="line" d="M6 14h30M30 8l6 6-6 6" /></svg>
+                  Slide
+                </button>
+              </div>
+              <p class="note" id="motion-note" hidden>Grid doesn't move, so motion is off.</p>
+            </fieldset>
+          </div>
         </div>
       </div>
 
       <div class="carousel" aria-roledescription="carousel" aria-label="Projects">
-        <button class="nav prev" aria-label="Previous project">&#8249;</button>
+        <button class="nav prev" aria-label="Previous project">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" /></svg>
+        </button>
         <div class="track" id="track"></div>
-        <button class="nav next" aria-label="Next project">&#8250;</button>
+        <button class="nav next" aria-label="Next project">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" /></svg>
+        </button>
       </div>
 
-      <div class="dots" id="dots" role="tablist" aria-label="Choose project"></div>
-      <p class="counter" id="counter" aria-live="polite"></p>
+      <div class="carousel-foot">
+        <div class="dots" id="dots" role="tablist" aria-label="Choose project"></div>
+        <p class="counter" id="counter" aria-live="polite"></p>
+      </div>
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="section contact">
-      <p class="eyebrow">Contact</p>
-      <h2>Reach out</h2>
-      <p>Want to talk about a project, a role, or anything else? Find me here.</p>
-      <div class="contact-links">
-        <a class="btn primary" href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">GitHub</a>
+    <section id="contact" class="contact">
+     <div class="wrap">
+      <h2>Contact</h2>
+      <p>Hiring, collaborating, or curious about one of these projects? You can find me on GitHub.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">Open my GitHub</a>
         <!-- Add more when you're ready, e.g.:
         <a class="btn" href="https://www.linkedin.com/in/your-name" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="mailto:you@example.com">Email</a>
+        <a class="btn" href="mailto:you@example.com">Email me</a>
         -->
       </div>
+     </div>
     </section>
   </main>
 
-  <footer class="foot">© <span id="year"></span> sammyh3ndrix</footer>
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span>© <span id="year"></span> Sammy</span>
+      <a href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">github.com/sammyh3ndrix</a>
+    </div>
+  </footer>
 
   <script src="projects.js"></script>
   <script src="carousel.js"></script>
