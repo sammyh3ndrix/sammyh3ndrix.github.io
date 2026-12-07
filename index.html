@@ -7,24 +7,44 @@
   <meta name="description" content="Portfolio of projects in DevOps, infrastructure and security." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script>
+    // Apply the saved theme before the page paints, so it never flashes the wrong colors.
+    (function () {
+      var t = "system";
+      try { t = localStorage.getItem("theme") || "system"; } catch (e) {}
+      if (t === "system") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="top">
     <div class="brand">
-      <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
         <span></span><span></span><span></span>
       </button>
       <a class="handle" href="#about">sammyh3ndrix</a>
     </div>
-    <a class="top-link" href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">GitHub</a>
+    <div class="top-right">
+      <a class="top-link" href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">GitHub</a>
+      <div class="theme-picker">
+        <button class="icon-btn theme-btn" id="theme-btn" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+          </svg>
+          <span class="theme-label" id="theme-label">Theme</span>
+        </button>
+        <ul class="theme-menu" id="theme-menu" role="menu" aria-label="Choose a theme" hidden></ul>
+      </div>
+    </div>
   </header>
 
   <!-- Slide-out menu -->
   <div class="scrim" id="scrim" hidden></div>
   <nav class="drawer" id="drawer" aria-label="Sections" aria-hidden="true">
-    <button class="drawer-close" id="drawer-close" aria-label="Close menu">&times;</button>
+    <button class="icon-btn drawer-close" id="drawer-close" aria-label="Close menu">&times;</button>
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#projects">Projects</a></li>
@@ -92,5 +112,6 @@
   <script src="projects.js"></script>
   <script src="carousel.js"></script>
   <script src="menu.js"></script>
+  <script src="theme.js"></script>
 </body>
 </html>
