@@ -22,4 +22,16 @@
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Copy email (for people without a mail app set up)
+  const copy = document.getElementById("copy-email");
+  if (copy) copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(copy.dataset.email);
+      copy.textContent = "Copied";
+    } catch (e) {
+      copy.textContent = copy.dataset.email;
+    }
+    setTimeout(() => { copy.textContent = "Copy email"; }, 2000);
+  });
 })();

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Samuel Onuoha</title>
+  <meta name="description" content="Projects by Samuel Onuoha: Kofi, plus infrastructure, security and automation labs on GitHub." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script>
+    // Apply the saved theme before the page paints, so it never flashes the wrong colors.
+    (function () {
+      var t = "system";
+      try { t = localStorage.getItem("theme") || "system"; } catch (e) {}
+      if (t === "system") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="handle" href="index.html">sammyh3ndrix</a>
+    </div>
+    <div class="top-right">
+      <a class="top-link" href="#contact">Contact</a>
+      <a class="top-link" href="https://www.linkedin.com/in/sam-onuoha/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="top-link" href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">GitHub</a>
+      <div class="theme-picker">
+        <button class="icon-btn theme-btn" id="theme-btn" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+          </svg>
+          <span class="theme-label" id="theme-label">Theme</span>
+        </button>
+        <ul class="theme-menu" id="theme-menu" role="menu" aria-label="Choose a theme" hidden></ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-out menu -->
+  <div class="scrim" id="scrim" hidden></div>
+  <nav class="drawer" id="drawer" aria-label="Sections" aria-hidden="true">
+    <button class="icon-btn drawer-close" id="drawer-close" aria-label="Close menu">&times;</button>
+    <ul>
+      <li><a href="index.html">About</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="projects.html" aria-current="page">Projects</a></li>
+      <li><a href="activity.html">Activity</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="drawer-foot" href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">github.com/sammyh3ndrix</a>
+  </nav>
+
+  <main>
+    <!-- Projects -->
+    <section id="projects" class="projects">
+      <div class="section-head wrap">
+        <h1>Projects <span class="count" id="project-count"></span></h1>
+
+        <div class="display">
+          <button type="button" class="icon-btn display-btn" id="display-btn" aria-expanded="false" aria-controls="display-panel">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="1.6" /><circle cx="7" cy="6" r="2.2" fill="var(--card)" stroke="currentColor" stroke-width="1.6" /><circle cx="13" cy="14" r="2.2" fill="var(--card)" stroke="currentColor" stroke-width="1.6" /></svg>
+            Display
+          </button>
+
+          <div class="display-panel" id="display-panel" role="dialog" aria-label="Display options" hidden>
+            <fieldset>
+              <legend>Layout</legend>
+              <div class="tiles">
+                <button type="button" data-set="layout" data-value="horizontal">
+                  <svg viewBox="0 0 44 28" aria-hidden="true"><rect x="2" y="9" width="8" height="10" /><rect x="15" y="5" width="14" height="18" /><rect x="34" y="9" width="8" height="10" /></svg>
+                  Horizontal
+                </button>
+                <button type="button" data-set="layout" data-value="diagonal">
+                  <svg viewBox="0 0 44 28" aria-hidden="true"><rect x="3" y="1" width="8" height="7" /><rect x="15" y="7" width="14" height="14" /><rect x="33" y="20" width="8" height="7" /></svg>
+                  Diagonal
+                </button>
+                <button type="button" data-set="layout" data-value="grid">
+                  <svg viewBox="0 0 44 28" aria-hidden="true"><rect x="5" y="2" width="10" height="10" /><rect x="17" y="2" width="10" height="10" /><rect x="29" y="2" width="10" height="10" /><rect x="5" y="16" width="10" height="10" /><rect x="17" y="16" width="10" height="10" /><rect x="29" y="16" width="10" height="10" /></svg>
+                  Grid
+                </button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Card shape</legend>
+              <div class="tiles">
+                <button type="button" data-set="shape" data-value="square">
+                  <svg viewBox="0 0 44 28" aria-hidden="true"><rect x="12" y="3" width="20" height="22" rx="2" /></svg>
+                  Square
+                </button>
+                <button type="button" data-set="shape" data-value="circle">
+                  <svg viewBox="0 0 44 28" aria-hidden="true"><circle cx="22" cy="14" r="11" /></svg>
+                  Circle
+                </button>
+              </div>
+            </fieldset>
+            <fieldset class="motion-set">
+              <legend>Motion</legend>
+              <div class="tiles">
+                <button type="button" data-set="motion" data-value="spin">
+                  <svg viewBox="0 0 44 28" aria-hidden="true"><path class="line" d="M30 8a10 10 0 1 0 2 10" /><path class="line" d="M31 3v6h-6" /></svg>
+                  Spin
+                </button>
+                <button type="button" data-set="motion" data-value="slide">
+                  <svg viewBox="0 0 44 28" aria-hidden="true"><path class="line" d="M6 14h30M30 8l6 6-6 6" /></svg>
+                  Slide
+                </button>
+              </div>
+              <p class="note" id="motion-note" hidden>Grid doesn't move, so motion is off.</p>
+            </fieldset>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel" aria-roledescription="carousel" aria-label="Projects">
+        <button class="nav prev" aria-label="Previous project">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" /></svg>
+        </button>
+        <div class="track" id="track"></div>
+        <button class="nav next" aria-label="Next project">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" /></svg>
+        </button>
+      </div>
+
+      <div class="carousel-foot">
+        <div class="dots" id="dots" role="tablist" aria-label="Choose project"></div>
+        <p class="counter" id="counter" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <section id="contact" class="contact">
+   <div class="wrap">
+    <h2>Contact</h2>
+    <p>Hiring, collaborating, or curious about Kofi? Email me.</p>
+    <a class="contact-email" href="mailto:sammyonuoha123@gmail.com">sammyonuoha123@gmail.com</a>
+    <div class="actions">
+      <button type="button" class="btn primary" id="copy-email" data-email="sammyonuoha123@gmail.com">Copy email</button>
+      <a class="btn" href="https://www.linkedin.com/in/sam-onuoha/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">GitHub</a>
+      <!-- Add when ready: <a class="btn" href="resume.pdf">Download résumé</a> -->
+    </div>
+   </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span>© <span id="year"></span> Samuel Onuoha</span>
+      <span class="foot-links">
+        <a href="https://www.linkedin.com/in/sam-onuoha/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">GitHub</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="projects.js"></script>
+  <script src="carousel.js"></script>
+  <script src="menu.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>

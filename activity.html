@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activity | Samuel Onuoha</title>
+  <meta name="description" content="Samuel Onuoha's weekly GitHub contributions over the last 12 months." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script>
+    // Apply the saved theme before the page paints, so it never flashes the wrong colors.
+    (function () {
+      var t = "system";
+      try { t = localStorage.getItem("theme") || "system"; } catch (e) {}
+      if (t === "system") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="handle" href="index.html">sammyh3ndrix</a>
+    </div>
+    <div class="top-right">
+      <a class="top-link" href="#contact">Contact</a>
+      <a class="top-link" href="https://www.linkedin.com/in/sam-onuoha/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="top-link" href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">GitHub</a>
+      <div class="theme-picker">
+        <button class="icon-btn theme-btn" id="theme-btn" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+          </svg>
+          <span class="theme-label" id="theme-label">Theme</span>
+        </button>
+        <ul class="theme-menu" id="theme-menu" role="menu" aria-label="Choose a theme" hidden></ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-out menu -->
+  <div class="scrim" id="scrim" hidden></div>
+  <nav class="drawer" id="drawer" aria-label="Sections" aria-hidden="true">
+    <button class="icon-btn drawer-close" id="drawer-close" aria-label="Close menu">&times;</button>
+    <ul>
+      <li><a href="index.html">About</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="activity.html" aria-current="page">Activity</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="drawer-foot" href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">github.com/sammyh3ndrix</a>
+  </nav>
+
+  <main>
+    <!-- Activity -->
+    <section id="activity" class="activity">
+     <div class="wrap">
+      <h1>Activity</h1>
+      <p class="activity-sub">Contributions to my public GitHub each week, over the last 12 months.</p>
+      <p class="activity-note">Most of my code this year went into <a href="experience.html">Kofi at Emeka</a>, which lives in a private company repo, so it doesn't show up here.</p>
+
+      <div class="activity-stats" id="activity-stats" aria-live="polite"></div>
+
+      <figure class="activity-chart" id="activity-chart">
+        <svg id="activity-svg" role="img" aria-labelledby="activity-desc" tabindex="0"></svg>
+        <p class="sr-only" id="activity-desc">Line chart of weekly GitHub contributions over the last 12 months.</p>
+        <div class="chart-tip" id="chart-tip" hidden></div>
+      </figure>
+
+      <details class="activity-table">
+        <summary>Show as a table</summary>
+        <table>
+          <thead><tr><th scope="col">Month</th><th scope="col">Contributions</th></tr></thead>
+          <tbody id="activity-rows"></tbody>
+        </table>
+      </details>
+
+      <p class="activity-foot"><a href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">See the full history on GitHub</a></p>
+     </div>
+    </section>
+  </main>
+
+  <section id="contact" class="contact">
+   <div class="wrap">
+    <h2>Contact</h2>
+    <p>Hiring, collaborating, or curious about Kofi? Email me.</p>
+    <a class="contact-email" href="mailto:sammyonuoha123@gmail.com">sammyonuoha123@gmail.com</a>
+    <div class="actions">
+      <button type="button" class="btn primary" id="copy-email" data-email="sammyonuoha123@gmail.com">Copy email</button>
+      <a class="btn" href="https://www.linkedin.com/in/sam-onuoha/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">GitHub</a>
+      <!-- Add when ready: <a class="btn" href="resume.pdf">Download résumé</a> -->
+    </div>
+   </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span>© <span id="year"></span> Samuel Onuoha</span>
+      <span class="foot-links">
+        <a href="https://www.linkedin.com/in/sam-onuoha/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">GitHub</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="activity.js"></script>
+  <script src="menu.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>

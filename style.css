@@ -259,12 +259,15 @@ h1, h2, h3 { font-stretch: var(--wide); }
   border-bottom: var(--bw) solid var(--line);
 }
 .drawer li a:hover { color: var(--accent); }
+.drawer li a[aria-current="page"] { color: var(--accent); }
+.drawer li a[aria-current="page"]::after { content: ""; display: inline-block; width: .32em; height: .32em; margin-left: .3em; border-radius: 50%; background: currentColor; vertical-align: middle; }
 .drawer-foot { margin-top: auto; color: var(--muted); font-size: 15px; }
 .menu-open { overflow: hidden; }
 
 /* ============ Shared ============ */
 main { flex: 1; }
 section { scroll-margin-top: 64px; }
+main > section:first-child { border-top: 0; }
 
 .btn {
   display: inline-block;
@@ -280,9 +283,9 @@ section { scroll-margin-top: 64px; }
 .btn.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
-.section-head h2,
-.experience h2,
-.activity h2,
+.section-head h1,
+.experience h1,
+.activity h1,
 .contact h2 {
   font-size: clamp(44px, 6.5vw, 80px);
   font-weight: 780;
@@ -338,7 +341,7 @@ section { scroll-margin-top: 64px; }
 /* ============ Projects ============ */
 .projects { padding-top: clamp(56px, 8vw, 96px); border-top: var(--bw) solid var(--line); }
 .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
-.section-head h2 { white-space: nowrap; }
+.section-head h1 { white-space: nowrap; }
 .count { font-size: .32em; font-weight: 500; font-stretch: 100%; letter-spacing: 0; color: var(--muted); vertical-align: top; }
 
 /* Display button + panel */
@@ -512,6 +515,41 @@ section { scroll-margin-top: 64px; }
 .is-grid .nav, .is-grid .dots, .is-grid .counter { display: none; }
 .is-grid .carousel-foot { padding-top: 0; }
 
+/* Kofi card: Kofi's brand colours from kofi.emekahq.com */
+.card.brand-kofi {
+  --k-bg: #f3f4f6; --k-ink: #090a0b; --k-muted: #4b5563; --k-line: rgba(122, 108, 240, .35);
+  --k-btn: #f3723f; --k-btn-ink: #fff;
+  --k-glow: radial-gradient(70% 60% at 100% 0%, rgba(242, 106, 62, .38), transparent 70%),
+            radial-gradient(70% 60% at 0% 100%, rgba(122, 108, 240, .42), transparent 72%);
+  background: var(--k-glow), var(--k-bg);
+  border-color: var(--k-line);
+  color: var(--k-ink);
+}
+[data-theme="dark"] .card.brand-kofi,
+[data-theme="terminal"] .card.brand-kofi,
+[data-theme="contrast"] .card.brand-kofi,
+[data-theme="blueprint"] .card.brand-kofi {
+  --k-bg: #0d1111; --k-ink: #f4f5f5; --k-muted: #9ba3a0; --k-line: rgba(127, 229, 179, .3);
+  --k-btn: #7fe5b3; --k-btn-ink: #0d1111;
+  --k-glow: radial-gradient(70% 60% at 100% 0%, rgba(127, 229, 179, .22), transparent 70%),
+            radial-gradient(70% 60% at 0% 100%, rgba(232, 222, 140, .16), transparent 70%);
+}
+.card.brand-kofi.is-active,
+.carousel.layout-grid .card.brand-kofi:hover { border-color: var(--k-btn); }
+.card.brand-kofi .category,
+.card.brand-kofi p,
+.card.brand-kofi .tech { color: var(--k-muted); }
+.card.brand-kofi h3 { font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-stretch: 100%; letter-spacing: -0.03em; }
+.card.brand-kofi .cta {
+  align-self: flex-start;
+  background: var(--k-btn); color: var(--k-btn-ink);
+  padding: 9px 16px; border-radius: 999px;
+  text-decoration: none; font-size: 15px;
+}
+.shape-circle .card.brand-kofi .cta { align-self: center; }
+[data-theme="blueprint"] .card.brand-kofi { border-style: solid; }
+[data-theme="blueprint"] .card.brand-kofi .category { font-family: inherit; }
+
 /* ============ Experience ============ */
 .experience { padding-top: clamp(56px, 8vw, 96px); padding-bottom: clamp(56px, 8vw, 96px); border-top: var(--bw) solid var(--line); }
 .roles { list-style: none; margin-top: clamp(28px, 4vw, 48px); }
@@ -603,6 +641,18 @@ section { scroll-margin-top: 64px; }
 /* ============ Contact ============ */
 .contact { padding-top: clamp(56px, 8vw, 96px); padding-bottom: clamp(72px, 10vw, 128px); border-top: var(--bw) solid var(--line); }
 .contact p { color: var(--muted); font-size: 19px; margin-top: 20px; max-width: 46ch; }
+.contact-email {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: clamp(22px, 4.2vw, 48px);
+  font-weight: 700; font-stretch: var(--wide); letter-spacing: -0.02em;
+  text-decoration: underline; text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px; text-underline-offset: .18em;
+  overflow-wrap: anywhere;
+}
+.contact-email:hover { color: var(--accent); }
+.contact .actions { margin-top: 28px; }
+.contact .btn { cursor: pointer; }
 
 .foot { border-top: var(--bw) solid var(--line); color: var(--muted); font-size: 14px; }
 .foot-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 24px; padding-bottom: 32px; }
@@ -610,9 +660,9 @@ section { scroll-margin-top: 64px; }
 /* ============ Theme extras ============ */
 /* Terminal: prompt before headings, blinking cursor, soft glow */
 [data-theme="terminal"] .name::before,
-[data-theme="terminal"] .section-head h2::before,
-[data-theme="terminal"] .experience h2::before,
-[data-theme="terminal"] .activity h2::before,
+[data-theme="terminal"] .section-head h1::before,
+[data-theme="terminal"] .experience h1::before,
+[data-theme="terminal"] .activity h1::before,
 [data-theme="terminal"] .contact h2::before { content: "> "; color: var(--accent); }
 [data-theme="terminal"] .name .last::after { content: "_"; animation: blink 1s steps(1) infinite; }
 [data-theme="terminal"] h1, [data-theme="terminal"] h2 { text-shadow: 0 0 12px rgba(61, 255, 122, .45); letter-spacing: -0.06em; }
@@ -657,6 +707,7 @@ section { scroll-margin-top: 64px; }
   .creds { grid-template-columns: 1fr; gap: 28px; }
   .cert-list { columns: 1; }
   .earlier li { flex-direction: column; gap: 0; }
+  .contact-email { font-size: 5.6vw; font-stretch: 100%; overflow-wrap: normal; }
   .photo { width: 180px; order: -1; }
   .photo-placeholder { font-size: 72px; }
   .top-link { display: none; }
