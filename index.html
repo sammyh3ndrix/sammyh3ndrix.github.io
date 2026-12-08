@@ -25,9 +25,10 @@
       <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
         <span></span><span></span><span></span>
       </button>
-      <a class="handle" href="#about">sammyh3ndrix</a>
+      <a class="handle" href="index.html">sammyh3ndrix</a>
     </div>
     <div class="top-right">
+      <a class="top-link" href="#contact">Contact</a>
       <a class="top-link" href="https://www.linkedin.com/in/sam-onuoha/" target="_blank" rel="noopener">LinkedIn</a>
       <a class="top-link" href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">GitHub</a>
       <div class="theme-picker">
@@ -47,10 +48,10 @@
   <nav class="drawer" id="drawer" aria-label="Sections" aria-hidden="true">
     <button class="icon-btn drawer-close" id="drawer-close" aria-label="Close menu">&times;</button>
     <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#activity">Activity</a></li>
+      <li><a href="index.html" aria-current="page">About</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="activity.html">Activity</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <a class="drawer-foot" href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">github.com/sammyh3ndrix</a>
@@ -66,8 +67,8 @@
           <p class="lede">I keep GPU and HPC infrastructure running at AWS, and I build Kofi, an AI financial reporting platform, as co-founder and lead engineer of Emeka.</p>
           <p>Before that I automated ServiceNow for a national telecom client, did security work at INVIDI, and ran IT for a law firm. I have a B.S. from Rowan University and I'm working on an M.S. in Cybersecurity there.</p>
           <div class="actions">
-            <a class="btn primary" href="#experience">Experience</a>
-            <a class="btn" href="#projects">Projects</a>
+            <a class="btn primary" href="experience.html">Experience</a>
+            <a class="btn" href="projects.html">Projects</a>
           </div>
         </div>
         <div class="photo">
@@ -77,245 +78,21 @@
         </div>
       </div>
     </section>
-
-    <!-- Experience -->
-    <section id="experience" class="experience">
-     <div class="wrap">
-      <h2>Experience</h2>
-
-      <ol class="roles">
-        <li class="role">
-          <p class="when">Jul 2026 to now<span>Philadelphia, PA</span></p>
-          <div>
-            <h3>Data Center Operations Engineer III</h3>
-            <p class="org">Amazon Web Services, HPC Cloud Infrastructure</p>
-            <ul>
-              <li>Diagnose hardware and systems across hyperscale production environments held to 99.99% uptime.</li>
-              <li>Service GPU compute for ML and HPC workloads: AI accelerator racks, high-bandwidth interconnects, compute-node repair, PCIe link vetting, liquid cooling and power.</li>
-              <li>Built Python and Bash triage automation that cut incident triage time by 25%.</li>
-            </ul>
-          </div>
-        </li>
-
-        <li class="role">
-          <p class="when">Nov 2025 to now<span>New York, NY</span></p>
-          <div>
-            <h3>Co-founder and Lead Software Engineer</h3>
-            <p class="org">Emeka, Inc., maker of <a href="https://kofi.emekahq.com" target="_blank" rel="noopener">Kofi</a></p>
-            <ul>
-              <li>Designed Kofi's end-to-end architecture: Next.js front end, Node and Express services, PostgreSQL, and accounting integrations with QuickBooks and NetSuite.</li>
-              <li>Built multi-tenant data isolation with Postgres row-level security, and race-safe writes with atomic compare-and-swap transactions.</li>
-              <li>Built Corvyx, an AI financial-analyst agent on the Claude API that checks every figure against its source before a user sees it.</li>
-              <li>Moved long-running report generation onto a Redis and BullMQ job queue. Deployed on Vercel and Railway with Clerk SSO and role-based access.</li>
-            </ul>
-          </div>
-        </li>
-
-        <li class="role">
-          <p class="when">Mar 2025 to Nov 2025<span>New York, NY</span></p>
-          <div>
-            <h3>ServiceNow JavaScript Developer and Technical Project Consultant</h3>
-            <p class="org">NETbuilder</p>
-            <ul>
-              <li>Automated reconciliation of orphaned assets in a 200,000-asset CMDB for a national telecom client, with owner notification and remediation workflows. Cut manual work by 40%.</li>
-              <li>Main point of contact for client ServiceNow work: requirements, UAT, documentation, demos and training.</li>
-            </ul>
-          </div>
-        </li>
-
-        <li class="role">
-          <p class="when">May 2024 to Sep 2024<span>Princeton, NJ</span></p>
-          <div>
-            <h3>Cybersecurity Intern</h3>
-            <p class="org">INVIDI Technologies</p>
-            <ul>
-              <li>Rolled out CrowdStrike Falcon EDR company-wide and monitored 400+ devices, improving threat detection speed by 15%.</li>
-              <li>Wrote and updated 50+ security policies and procedures.</li>
-              <li>Ran monthly phishing campaigns that led to a 25% drop in reported phishing attacks.</li>
-              <li>Found and closed 30 security risks through vulnerability assessments, and helped secure CI/CD pipelines.</li>
-            </ul>
-          </div>
-        </li>
-
-        <li class="role">
-          <p class="when">May 2023 to Sep 2023<span>East Brunswick, NJ</span></p>
-          <div>
-            <h3>IT System Administrator</h3>
-            <p class="org">ELM Home &amp; Building Solutions</p>
-            <ul>
-              <li>Led the MDM migration from Jamf Pro to MaaS360 for 1,000+ devices.</li>
-              <li>Tier 2 support for 300+ employees at a 95% SLA. Managed Azure, Active Directory, VPN and Sophos endpoint protection.</li>
-            </ul>
-          </div>
-        </li>
-
-        <li class="role">
-          <p class="when">Jan 2021 to Mar 2025<span>Part-time</span></p>
-          <div>
-            <h3>IT Administrator</h3>
-            <p class="org">Law Office of Gertrude Onuoha, P.C.</p>
-            <ul>
-              <li>Ran IT for the firm: accounts and access, onboarding and offboarding, hardware and network support.</li>
-              <li>Owned the security controls protecting sensitive legal data.</li>
-            </ul>
-          </div>
-        </li>
-      </ol>
-
-      <div class="earlier">
-        <h3>Earlier roles</h3>
-        <ul>
-          <li><span>IT Support Specialist, Matawan-Aberdeen Public Library</span><span>2022</span></li>
-          <li><span>Human Resources Analyst Intern, Rowan University</span><span>2022 to 2023</span></li>
-          <li><span>IT Intern, NJ Career Development Association</span><span>2022</span></li>
-          <li><span>Web Developer Intern, International Students for Christ</span><span>2021</span></li>
-          <li><span>IT Camp Instructor Intern, Boy Scouts of America</span><span>2021</span></li>
-        </ul>
-      </div>
-
-      <div class="creds">
-        <div>
-          <h3>Education</h3>
-          <ul>
-            <li><strong>M.S. Cybersecurity</strong>Rowan University, in progress</li>
-            <li><strong>B.S. Computing and Informatics</strong>Rowan University, Cybersecurity concentration, 2024</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Certifications</h3>
-          <ul class="cert-list">
-            <li>CompTIA Security+</li>
-            <li>ISC2 Certified in Cybersecurity (CC)</li>
-            <li>ITIL 4 Foundation</li>
-            <li>Oracle Cloud Infrastructure Foundations</li>
-            <li>Google IT Support Professional Certificate</li>
-            <li>TryHackMe SOC Level 1</li>
-            <li>CompTIA IT Fundamentals+</li>
-          </ul>
-        </div>
-      </div>
-     </div>
-    </section>
-
-    <!-- Projects -->
-    <section id="projects" class="projects">
-      <div class="section-head wrap">
-        <h2>Projects <span class="count" id="project-count"></span></h2>
-
-        <div class="display">
-          <button type="button" class="icon-btn display-btn" id="display-btn" aria-expanded="false" aria-controls="display-panel">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="1.6" /><circle cx="7" cy="6" r="2.2" fill="var(--card)" stroke="currentColor" stroke-width="1.6" /><circle cx="13" cy="14" r="2.2" fill="var(--card)" stroke="currentColor" stroke-width="1.6" /></svg>
-            Display
-          </button>
-
-          <div class="display-panel" id="display-panel" role="dialog" aria-label="Display options" hidden>
-            <fieldset>
-              <legend>Layout</legend>
-              <div class="tiles">
-                <button type="button" data-set="layout" data-value="horizontal">
-                  <svg viewBox="0 0 44 28" aria-hidden="true"><rect x="2" y="9" width="8" height="10" /><rect x="15" y="5" width="14" height="18" /><rect x="34" y="9" width="8" height="10" /></svg>
-                  Horizontal
-                </button>
-                <button type="button" data-set="layout" data-value="diagonal">
-                  <svg viewBox="0 0 44 28" aria-hidden="true"><rect x="3" y="1" width="8" height="7" /><rect x="15" y="7" width="14" height="14" /><rect x="33" y="20" width="8" height="7" /></svg>
-                  Diagonal
-                </button>
-                <button type="button" data-set="layout" data-value="grid">
-                  <svg viewBox="0 0 44 28" aria-hidden="true"><rect x="5" y="2" width="10" height="10" /><rect x="17" y="2" width="10" height="10" /><rect x="29" y="2" width="10" height="10" /><rect x="5" y="16" width="10" height="10" /><rect x="17" y="16" width="10" height="10" /><rect x="29" y="16" width="10" height="10" /></svg>
-                  Grid
-                </button>
-              </div>
-            </fieldset>
-            <fieldset>
-              <legend>Card shape</legend>
-              <div class="tiles">
-                <button type="button" data-set="shape" data-value="square">
-                  <svg viewBox="0 0 44 28" aria-hidden="true"><rect x="12" y="3" width="20" height="22" rx="2" /></svg>
-                  Square
-                </button>
-                <button type="button" data-set="shape" data-value="circle">
-                  <svg viewBox="0 0 44 28" aria-hidden="true"><circle cx="22" cy="14" r="11" /></svg>
-                  Circle
-                </button>
-              </div>
-            </fieldset>
-            <fieldset class="motion-set">
-              <legend>Motion</legend>
-              <div class="tiles">
-                <button type="button" data-set="motion" data-value="spin">
-                  <svg viewBox="0 0 44 28" aria-hidden="true"><path class="line" d="M30 8a10 10 0 1 0 2 10" /><path class="line" d="M31 3v6h-6" /></svg>
-                  Spin
-                </button>
-                <button type="button" data-set="motion" data-value="slide">
-                  <svg viewBox="0 0 44 28" aria-hidden="true"><path class="line" d="M6 14h30M30 8l6 6-6 6" /></svg>
-                  Slide
-                </button>
-              </div>
-              <p class="note" id="motion-note" hidden>Grid doesn't move, so motion is off.</p>
-            </fieldset>
-          </div>
-        </div>
-      </div>
-
-      <div class="carousel" aria-roledescription="carousel" aria-label="Projects">
-        <button class="nav prev" aria-label="Previous project">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" /></svg>
-        </button>
-        <div class="track" id="track"></div>
-        <button class="nav next" aria-label="Next project">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" /></svg>
-        </button>
-      </div>
-
-      <div class="carousel-foot">
-        <div class="dots" id="dots" role="tablist" aria-label="Choose project"></div>
-        <p class="counter" id="counter" aria-live="polite"></p>
-      </div>
-    </section>
-
-    <!-- Activity -->
-    <section id="activity" class="activity">
-     <div class="wrap">
-      <h2>Activity</h2>
-      <p class="activity-sub">Contributions to my public GitHub each week, over the last 12 months.</p>
-      <p class="activity-note">Most of my code this year went into <a href="#experience">Kofi at Emeka</a>, which lives in a private company repo, so it doesn't show up here.</p>
-
-      <div class="activity-stats" id="activity-stats" aria-live="polite"></div>
-
-      <figure class="activity-chart" id="activity-chart">
-        <svg id="activity-svg" role="img" aria-labelledby="activity-desc" tabindex="0"></svg>
-        <p class="sr-only" id="activity-desc">Line chart of weekly GitHub contributions over the last 12 months.</p>
-        <div class="chart-tip" id="chart-tip" hidden></div>
-      </figure>
-
-      <details class="activity-table">
-        <summary>Show as a table</summary>
-        <table>
-          <thead><tr><th scope="col">Month</th><th scope="col">Contributions</th></tr></thead>
-          <tbody id="activity-rows"></tbody>
-        </table>
-      </details>
-
-      <p class="activity-foot"><a href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">See the full history on GitHub</a></p>
-     </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="contact">
-     <div class="wrap">
-      <h2>Contact</h2>
-      <p>Hiring, collaborating, or curious about Kofi? Message me on LinkedIn.</p>
-      <div class="actions">
-        <a class="btn primary" href="https://www.linkedin.com/in/sam-onuoha/" target="_blank" rel="noopener">Message me on LinkedIn</a>
-        <a class="btn" href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">GitHub</a>
-        <!-- Add when ready:
-        <a class="btn" href="resume.pdf">Download résumé</a>
-        <a class="btn" href="mailto:you@example.com">Email me</a>
-        -->
-      </div>
-     </div>
-    </section>
   </main>
+
+  <section id="contact" class="contact">
+   <div class="wrap">
+    <h2>Contact</h2>
+    <p>Hiring, collaborating, or curious about Kofi? Email me.</p>
+    <a class="contact-email" href="mailto:sammyonuoha123@gmail.com">sammyonuoha123@gmail.com</a>
+    <div class="actions">
+      <button type="button" class="btn primary" id="copy-email" data-email="sammyonuoha123@gmail.com">Copy email</button>
+      <a class="btn" href="https://www.linkedin.com/in/sam-onuoha/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">GitHub</a>
+      <!-- Add when ready: <a class="btn" href="resume.pdf">Download résumé</a> -->
+    </div>
+   </div>
+  </section>
 
   <footer class="foot">
     <div class="wrap foot-inner">
@@ -327,9 +104,6 @@
     </div>
   </footer>
 
-  <script src="projects.js"></script>
-  <script src="carousel.js"></script>
-  <script src="activity.js"></script>
   <script src="menu.js"></script>
   <script src="theme.js"></script>
 </body>

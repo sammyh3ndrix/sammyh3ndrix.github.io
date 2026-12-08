@@ -24,6 +24,7 @@
   const cards = PROJECTS.map((p, i) => {
     const a = document.createElement("a");
     a.className = "card";
+    if (p.brand) a.classList.add(`brand-${p.brand}`);
     a.href = p.link;
     a.target = "_blank";
     a.rel = "noopener";

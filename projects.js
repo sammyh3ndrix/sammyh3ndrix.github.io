@@ -9,6 +9,7 @@ const PROJECTS = [
     tech: ["TypeScript", "Next.js", "PostgreSQL", "Claude API", "BullMQ"],
     link: "https://kofi.emekahq.com",
     cta: "Visit kofi.emekahq.com",
+    brand: "kofi",
   },
   {
     title: "K8s GitOps Platform",

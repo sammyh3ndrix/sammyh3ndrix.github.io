@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experience | Samuel Onuoha</title>
+  <meta name="description" content="Samuel Onuoha's work history: AWS data center operations, Emeka (Kofi), NETbuilder, INVIDI and more, plus education and certifications." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script>
+    // Apply the saved theme before the page paints, so it never flashes the wrong colors.
+    (function () {
+      var t = "system";
+      try { t = localStorage.getItem("theme") || "system"; } catch (e) {}
+      if (t === "system") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="handle" href="index.html">sammyh3ndrix</a>
+    </div>
+    <div class="top-right">
+      <a class="top-link" href="#contact">Contact</a>
+      <a class="top-link" href="https://www.linkedin.com/in/sam-onuoha/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="top-link" href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">GitHub</a>
+      <div class="theme-picker">
+        <button class="icon-btn theme-btn" id="theme-btn" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+          </svg>
+          <span class="theme-label" id="theme-label">Theme</span>
+        </button>
+        <ul class="theme-menu" id="theme-menu" role="menu" aria-label="Choose a theme" hidden></ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-out menu -->
+  <div class="scrim" id="scrim" hidden></div>
+  <nav class="drawer" id="drawer" aria-label="Sections" aria-hidden="true">
+    <button class="icon-btn drawer-close" id="drawer-close" aria-label="Close menu">&times;</button>
+    <ul>
+      <li><a href="index.html">About</a></li>
+      <li><a href="experience.html" aria-current="page">Experience</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="activity.html">Activity</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="drawer-foot" href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">github.com/sammyh3ndrix</a>
+  </nav>
+
+  <main>
+    <!-- Experience -->
+    <section id="experience" class="experience">
+     <div class="wrap">
+      <h1>Experience</h1>
+
+      <ol class="roles">
+        <li class="role">
+          <p class="when">Jul 2026 to now<span>Philadelphia, PA</span></p>
+          <div>
+            <h3>Data Center Operations Engineer III</h3>
+            <p class="org">Amazon Web Services, HPC Cloud Infrastructure</p>
+            <ul>
+              <li>Diagnose hardware and systems across hyperscale production environments held to 99.99% uptime.</li>
+              <li>Service GPU compute for ML and HPC workloads: AI accelerator racks, high-bandwidth interconnects, compute-node repair, PCIe link vetting, liquid cooling and power.</li>
+              <li>Built Python and Bash triage automation that cut incident triage time by 25%.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="role">
+          <p class="when">Nov 2025 to now<span>New York, NY</span></p>
+          <div>
+            <h3>Co-founder and Lead Software Engineer</h3>
+            <p class="org">Emeka, Inc., maker of <a href="https://kofi.emekahq.com" target="_blank" rel="noopener">Kofi</a></p>
+            <ul>
+              <li>Designed Kofi's end-to-end architecture: Next.js front end, Node and Express services, PostgreSQL, and accounting integrations with QuickBooks and NetSuite.</li>
+              <li>Built multi-tenant data isolation with Postgres row-level security, and race-safe writes with atomic compare-and-swap transactions.</li>
+              <li>Built Corvyx, an AI financial-analyst agent on the Claude API that checks every figure against its source before a user sees it.</li>
+              <li>Moved long-running report generation onto a Redis and BullMQ job queue. Deployed on Vercel and Railway with Clerk SSO and role-based access.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="role">
+          <p class="when">Mar 2025 to Nov 2025<span>New York, NY</span></p>
+          <div>
+            <h3>ServiceNow JavaScript Developer and Technical Project Consultant</h3>
+            <p class="org">NETbuilder</p>
+            <ul>
+              <li>Automated reconciliation of orphaned assets in a 200,000-asset CMDB for a national telecom client, with owner notification and remediation workflows. Cut manual work by 40%.</li>
+              <li>Main point of contact for client ServiceNow work: requirements, UAT, documentation, demos and training.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="role">
+          <p class="when">May 2024 to Sep 2024<span>Princeton, NJ</span></p>
+          <div>
+            <h3>Cybersecurity Intern</h3>
+            <p class="org">INVIDI Technologies</p>
+            <ul>
+              <li>Rolled out CrowdStrike Falcon EDR company-wide and monitored 400+ devices, improving threat detection speed by 15%.</li>
+              <li>Wrote and updated 50+ security policies and procedures.</li>
+              <li>Ran monthly phishing campaigns that led to a 25% drop in reported phishing attacks.</li>
+              <li>Found and closed 30 security risks through vulnerability assessments, and helped secure CI/CD pipelines.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="role">
+          <p class="when">May 2023 to Sep 2023<span>East Brunswick, NJ</span></p>
+          <div>
+            <h3>IT System Administrator</h3>
+            <p class="org">ELM Home &amp; Building Solutions</p>
+            <ul>
+              <li>Led the MDM migration from Jamf Pro to MaaS360 for 1,000+ devices.</li>
+              <li>Tier 2 support for 300+ employees at a 95% SLA. Managed Azure, Active Directory, VPN and Sophos endpoint protection.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="role">
+          <p class="when">Jan 2021 to Mar 2025<span>Part-time</span></p>
+          <div>
+            <h3>IT Administrator</h3>
+            <p class="org">Law Office of Gertrude Onuoha, P.C.</p>
+            <ul>
+              <li>Ran IT for the firm: accounts and access, onboarding and offboarding, hardware and network support.</li>
+              <li>Owned the security controls protecting sensitive legal data.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+
+      <div class="earlier">
+        <h3>Earlier roles</h3>
+        <ul>
+          <li><span>IT Support Specialist, Matawan-Aberdeen Public Library</span><span>2022</span></li>
+          <li><span>Human Resources Analyst Intern, Rowan University</span><span>2022 to 2023</span></li>
+          <li><span>IT Intern, NJ Career Development Association</span><span>2022</span></li>
+          <li><span>Web Developer Intern, International Students for Christ</span><span>2021</span></li>
+          <li><span>IT Camp Instructor Intern, Boy Scouts of America</span><span>2021</span></li>
+        </ul>
+      </div>
+
+      <div class="creds">
+        <div>
+          <h3>Education</h3>
+          <ul>
+            <li><strong>M.S. Cybersecurity</strong>Rowan University, in progress</li>
+            <li><strong>B.S. Computing and Informatics</strong>Rowan University, Cybersecurity concentration, 2024</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Certifications</h3>
+          <ul class="cert-list">
+            <li>CompTIA Security+</li>
+            <li>ISC2 Certified in Cybersecurity (CC)</li>
+            <li>ITIL 4 Foundation</li>
+            <li>Oracle Cloud Infrastructure Foundations</li>
+            <li>Google IT Support Professional Certificate</li>
+            <li>TryHackMe SOC Level 1</li>
+            <li>CompTIA IT Fundamentals+</li>
+          </ul>
+        </div>
+      </div>
+     </div>
+    </section>
+  </main>
+
+  <section id="contact" class="contact">
+   <div class="wrap">
+    <h2>Contact</h2>
+    <p>Hiring, collaborating, or curious about Kofi? Email me.</p>
+    <a class="contact-email" href="mailto:sammyonuoha123@gmail.com">sammyonuoha123@gmail.com</a>
+    <div class="actions">
+      <button type="button" class="btn primary" id="copy-email" data-email="sammyonuoha123@gmail.com">Copy email</button>
+      <a class="btn" href="https://www.linkedin.com/in/sam-onuoha/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">GitHub</a>
+      <!-- Add when ready: <a class="btn" href="resume.pdf">Download résumé</a> -->
+    </div>
+   </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span>© <span id="year"></span> Samuel Onuoha</span>
+      <span class="foot-links">
+        <a href="https://www.linkedin.com/in/sam-onuoha/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sammyh3ndrix" target="_blank" rel="noopener">GitHub</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="menu.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>
