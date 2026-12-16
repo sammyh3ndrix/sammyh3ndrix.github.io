@@ -162,8 +162,15 @@
 
   // ---------- Slow drift ----------
   const SECONDS_PER_CARD = 8;
-  const AFTER_CLICK = 4000;  // ms to rest on a card someone picked (longer than the move itself)
+  const AFTER_CLICK = 3000;  // ms to rest on a card someone picked (longer than the move itself)
+  const HOVER_HOLD = 5000;   // ms a card waits for a mouse on it; a parked mouse must not freeze the carousel
   const canHover = matchMedia("(hover: hover)");
+  let mouseMoved = -Infinity, mouseAt = "";
+  track.addEventListener("pointermove", e => {
+    // Cards sliding under a still mouse can fire this too, so check that the mouse itself moved.
+    const at = `${e.clientX},${e.clientY}`;
+    if (e.pointerType === "mouse" && at !== mouseAt) { mouseAt = at; mouseMoved = performance.now(); }
+  });
   const driftBtn = document.getElementById("drift-btn");
   let drift = !reduceMotion.matches;
   try {
@@ -171,7 +178,7 @@
     if (saved) drift = saved === "on";
   } catch (e) {}
   let speed = 0;       // 0 to 1, eased so the cards never start or stop with a jerk
-  let restUntil = performance.now() + 2000;
+  let restUntil = performance.now() + 600;
   let last = 0;
   let touching = false;
   let onScreen = true;
@@ -186,7 +193,7 @@
   // Hold still while someone is reading, tabbing through, touching, or choosing display options.
   function held() {
     return touching || !panel.hidden ||
-      (canHover.matches && track.querySelector(".card:hover")) ||
+      (canHover.matches && performance.now() - mouseMoved < HOVER_HOLD && track.querySelector(".card:hover")) ||
       carousel.querySelector(":focus-visible");
   }
 
@@ -197,7 +204,7 @@
     if (view.layout === "grid" || !onScreen || now < restUntil) return;
     const goal = drift && !held() ? 1 : 0;
     speed += (goal - speed) * Math.min(1, dt * 4);
-    if (speed < 0.01) { speed = 0; return; }
+    if (!goal && speed < 0.01) { speed = 0; return; }
     if (!track.classList.contains("is-drifting")) {
       track.classList.add("is-drifting");
       counter.setAttribute("aria-live", "off"); // don't read out every card as it goes by
@@ -237,7 +244,7 @@
       if (b.dataset.set === "motion") b.disabled = grid;
     });
     document.getElementById("motion-note").hidden = !grid;
-    stopDrift(1500);
+    stopDrift(animate ? 1500 : 600);
     pos = active;
     if (animate) layout(); else withoutAnimation(layout);
   }

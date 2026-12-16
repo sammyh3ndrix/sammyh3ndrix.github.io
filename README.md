@@ -23,3 +23,8 @@ python -m http.server 5173
 ```
 
 Then open http://localhost:5173
+
+## Before pushing JS or CSS changes
+
+Raise the `?v=` number on the script and stylesheet links in all four HTML files. Browsers keep old copies
+for 10 minutes, so without it visitors can get a new page running old scripts.
