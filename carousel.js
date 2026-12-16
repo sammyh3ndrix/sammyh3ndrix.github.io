@@ -25,10 +25,10 @@
   const cards = PROJECTS.map((p, i) => {
     const a = document.createElement("a");
     a.className = "card";
-    if (p.brand) a.classList.add(`brand-${p.brand}`);
-    a.href = p.link;
-    a.target = "_blank";
-    a.rel = "noopener";
+    if (p.brand) a.classList.add("branded", `brand-${p.brand}`);
+    if (p.link) a.href = p.link;
+    else a.classList.add("no-link");
+    if (/^https?:/.test(p.link || "")) { a.target = "_blank"; a.rel = "noopener"; }
     a.innerHTML = `
       <span class="category"></span>
       <h3></h3>
@@ -39,7 +39,7 @@
     a.querySelector("h3").textContent = p.title;
     a.querySelector("p").textContent = p.description;
     a.querySelector(".tech").textContent = p.tech.join(", ");
-    a.querySelector(".cta").textContent = p.cta || (p.link.includes("github.com") ? "Open on GitHub" : "Open project");
+    a.querySelector(".cta").textContent = p.cta || ((p.link || "").includes("github.com") ? "Open on GitHub" : "Open project");
 
     // In a carousel, clicking a side card brings it to the centre instead of opening it.
     a.addEventListener("click", e => {

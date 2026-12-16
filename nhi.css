@@ -1,0 +1,89 @@
+/* The NHI page: the Hamster Wheel demo, in the site's themes. The scene keeps its own colours. */
+.hw {
+  --night: #16211f; --gold: #f0a83a; --good: #23694a; --bad: #a5331f;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(21rem, 28rem);
+  flex: none; grid-template-rows: minmax(0, 1fr);
+  height: calc(100vh - 65px); height: calc(100dvh - 65px); min-height: 520px;
+}
+:is([data-theme="dark"], [data-theme="terminal"], [data-theme="contrast"], [data-theme="blueprint"]) .hw { --good: #7fe0b0; --bad: #ff9d8a; }
+.hw [hidden] { display: none !important; }
+.hw ol, .hw ul { list-style: none; }
+
+/* The hamster */
+.hw .stage { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; background: #56686e; min-height: 0; }
+.hw .scenes { position: relative; min-height: 0; overflow: hidden; }
+.hw .scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s; }
+.hw .scene.on { opacity: 1; }
+.hw .stage header { position: absolute; z-index: 1; top: 24px; left: clamp(20px, 3vw, 40px); color: #fff; text-shadow: 0 1px 10px #000a; pointer-events: none; }
+.hw h1 { font-size: clamp(40px, 5vw, 68px); font-weight: 800; letter-spacing: -0.04em; line-height: .95; }
+.hw h1 small { display: block; margin-top: 8px; font-size: clamp(16px, 1.5vw, 20px); font-weight: 500; font-stretch: 100%; letter-spacing: 0; line-height: 1.3; }
+.hw .views { position: absolute; z-index: 1; top: 24px; right: 20px; display: flex; }
+.hw .views button { font-size: 15px; font-weight: 600; padding: 7px 12px; border: 0; color: #fff; background: #16211fd9; cursor: pointer; }
+.hw .views button:hover { background: var(--night); }
+.hw .views button[aria-pressed="true"] { color: var(--night); background: #fff; }
+.hw .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 16px clamp(20px, 3vw, 40px); background: var(--night); color: #fff; }
+.hw #status { flex: 1 1 14rem; min-height: 2.6em; display: flex; align-items: center; font-size: 19px; font-weight: 600; line-height: 1.3; }
+.hw .bar button { font-weight: 700; padding: 12px 22px; border: 0; border-radius: var(--radius); cursor: pointer; color: var(--night); background: var(--gold); }
+.hw .bar button:hover { background: #ffc05c; }
+.hw .bar #stop { color: #fff; background: transparent; box-shadow: inset 0 0 0 2px #71807c; }
+.hw .bar #stop:hover { box-shadow: inset 0 0 0 2px #fff; }
+.hw .stage :focus-visible { outline-color: var(--gold); }
+
+/* The log */
+.hw #panel { position: relative; overflow-y: auto; padding: 26px 28px 32px; }
+.hw .intro { padding-bottom: 24px; }
+.hw h2 { font-size: 20px; font-weight: 750; letter-spacing: -0.01em; }
+.hw #agents { margin-top: 12px; }
+.hw .agent { padding: 13px 0 15px; border-top: 1px solid var(--line); }
+.hw .agent-top { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+.hw .agent h3 { font-size: 17px; font-weight: 700; font-stretch: 100%; }
+.hw time, .hw .job, .hw .access, .hw .fine, .hw .sim { color: var(--muted); }
+.hw time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hw .job, .hw .lines { font-size: 16px; }
+.hw .agent[data-state="waiting"] h3, .hw .agent[data-state="skipped"] h3 { color: var(--muted); }
+.hw .agent[data-state="working"] { border-top: 3px solid var(--gold); }
+.hw .agent[data-state="working"] .agent-top time { color: var(--ink); font-weight: 700; }
+.hw .lines { margin: 7px 0 9px; }
+.hw .lines:empty { display: none; }
+.hw .lines li { display: grid; grid-template-columns: 2.6rem 1fr; gap: 8px; padding: 2px 0; overflow-wrap: anywhere; animation: hw-arrive .35s ease-out; }
+.hw .agent[data-state="working"] .lines li:last-child { font-weight: 600; }
+@keyframes hw-arrive { from { opacity: 0; transform: translateY(8px); } }
+.hw .access { font-size: 14.5px; }
+.hw .access:empty { display: none; }
+.hw .access b { font-weight: 650; color: var(--good); }
+.hw .access.closed b { color: var(--muted); }
+
+/* What happened */
+.hw #result { margin-bottom: 32px; animation: hw-arrive .5s ease-out; }
+.hw #result > h2 { font-size: 27px; font-weight: 800; line-height: 1.1; text-wrap: balance; }
+.hw #result.bad > h2 { color: var(--bad); }
+.hw #result .lead { margin-top: 8px; }
+.hw #result h3 { margin: 20px 0 5px; font-size: 16px; font-weight: 700; font-stretch: 100%; }
+.hw .did li { display: grid; grid-template-columns: 1.1rem 1fr; padding: 3px 0; }
+.hw .did li::before { content: "+"; font-weight: 700; color: var(--good); }
+.hw .files { width: 100%; border-collapse: collapse; }
+.hw .files td { padding: 5px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.hw .files td + td { text-align: right; padding-left: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hw .plus { color: var(--good); }
+.hw .minus { color: var(--bad); }
+.hw .fine { margin-top: 8px; font-size: 14.5px; }
+.hw #past { margin-top: 32px; }
+.hw #history { margin-top: 8px; }
+.hw .past-run { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line); }
+.hw .sim { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); }
+.hw .sim label { display: block; margin-top: 12px; }
+.hw .stage, .hw #panel { min-width: 0; }
+.hw select { font: inherit; font-weight: 600; color: var(--ink); background: var(--bg); border: 0; border-bottom: 2px solid var(--ink); padding: 2px 0; }
+
+@media (max-width: 860px) {
+  .hw { display: block; height: auto; }
+  .hw .stage { grid-template-rows: 56vh auto; }
+  .hw .stage header { top: 16px; }
+  .hw .views { top: auto; bottom: 12px; right: 12px; }
+  .hw .scenes { grid-row: 1; }
+  .hw .views { bottom: auto; top: calc(56vh - 48px); }
+  .hw #status { font-size: 17px; flex-basis: 100%; }
+  .hw .bar button { flex: 1; }
+  .hw #panel { overflow: visible; padding: 24px 20px 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .hw * { animation: none !important; } }

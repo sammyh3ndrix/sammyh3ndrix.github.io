@@ -2,3 +2,4 @@
 FROM nginxinc/nginx-unprivileged:stable-alpine
 COPY *.html *.css *.js me.jpg /usr/share/nginx/html/
 COPY data /usr/share/nginx/html/data
+COPY nhi /usr/share/nginx/html/nhi

@@ -260,6 +260,7 @@ h1, h2, h3 { font-stretch: var(--wide); }
   padding: 10px 0;
   border-bottom: var(--bw) solid var(--line);
 }
+.drawer li a small { font-size: 15px; font-weight: 450; font-stretch: 100%; letter-spacing: 0; color: var(--muted); white-space: nowrap; }
 .drawer li a:hover { color: var(--accent); }
 .drawer li a[aria-current="page"] { color: var(--accent); }
 .drawer li a[aria-current="page"]::after { content: ""; display: inline-block; width: .32em; height: .32em; margin-left: .3em; border-radius: 50%; background: currentColor; vertical-align: middle; }
@@ -526,40 +527,105 @@ main > section:first-child { border-top: 0; }
 .is-grid .nav, .is-grid .dots, .is-grid .counter, .is-grid .drift-btn { display: none; }
 .is-grid .carousel-foot { padding-top: 0; }
 
-/* Kofi card: Kofi's brand colours from kofi.emekahq.com */
-.card.brand-kofi {
-  --k-bg: #f3f4f6; --k-ink: #090a0b; --k-muted: #4b5563; --k-line: rgba(122, 108, 240, .35);
-  --k-btn: #f3723f; --k-btn-ink: #fff;
-  --k-glow: radial-gradient(70% 60% at 100% 0%, rgba(242, 106, 62, .38), transparent 70%),
-            radial-gradient(70% 60% at 0% 100%, rgba(122, 108, 240, .42), transparent 72%);
-  background: var(--k-glow), var(--k-bg);
+/* ---- Branded cards: a project with `brand` in projects.js wears its own colours ---- */
+.card.branded {
+  background: var(--k-glow, none), var(--k-bg);
   border-color: var(--k-line);
   color: var(--k-ink);
+  isolation: isolate;
 }
-[data-theme="dark"] .card.brand-kofi,
-[data-theme="terminal"] .card.brand-kofi,
-[data-theme="contrast"] .card.brand-kofi,
-[data-theme="blueprint"] .card.brand-kofi {
-  --k-bg: #0d1111; --k-ink: #f4f5f5; --k-muted: #9ba3a0; --k-line: rgba(127, 229, 179, .3);
-  --k-btn: #7fe5b3; --k-btn-ink: #0d1111;
-  --k-glow: radial-gradient(70% 60% at 100% 0%, rgba(127, 229, 179, .22), transparent 70%),
-            radial-gradient(70% 60% at 0% 100%, rgba(232, 222, 140, .16), transparent 70%);
+/* Line drawing in the bottom corner, tinted with the card's main colour */
+.card.branded::after {
+  content: ""; position: absolute; z-index: -1;
+  right: 14px; bottom: 14px; width: 33%; aspect-ratio: 4 / 3;
+  background: var(--k-btn); opacity: .3;
+  -webkit-mask: var(--k-art, linear-gradient(transparent, transparent)) right bottom / contain no-repeat;
+  mask: var(--k-art, linear-gradient(transparent, transparent)) right bottom / contain no-repeat;
 }
-.card.brand-kofi.is-active,
-.carousel.layout-grid .card.brand-kofi:hover { border-color: var(--k-btn); }
-.card.brand-kofi .category,
-.card.brand-kofi p,
-.card.brand-kofi .tech { color: var(--k-muted); }
-.card.brand-kofi h3 { font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-stretch: 100%; letter-spacing: -0.03em; }
-.card.brand-kofi .cta {
+.shape-circle .card.branded::after { display: none; }
+.card.branded.is-active,
+.carousel.layout-grid .card.branded:hover { border-color: var(--k-btn); }
+.card.branded .category,
+.card.branded p,
+.card.branded .tech { color: var(--k-muted); }
+.card.branded .cta {
   align-self: flex-start;
   background: var(--k-btn); color: var(--k-btn-ink);
   padding: 9px 16px; border-radius: 999px;
   text-decoration: none; font-size: 15px;
 }
-.shape-circle .card.brand-kofi .cta { align-self: center; }
-[data-theme="blueprint"] .card.brand-kofi { border-style: solid; }
-[data-theme="blueprint"] .card.brand-kofi .category { font-family: inherit; }
+.shape-circle .card.branded .cta { align-self: center; }
+[data-theme="blueprint"] .card.branded { border-style: solid; }
+[data-theme="blueprint"] .card.branded .category { font-family: inherit; }
+/* Nothing public to open yet: plain text instead of a button */
+.card.no-link { cursor: default; }
+.card.no-link:not(.is-active) { cursor: pointer; }
+.layout-grid .card.no-link { cursor: default; }
+.card.no-link .cta,
+.card.branded.no-link .cta { background: none; color: inherit; padding: 9px 0; text-decoration: none; }
+
+/* Kofi: colours from kofi.emekahq.com */
+.brand-kofi {
+  --k-bg: #f3f4f6; --k-ink: #090a0b; --k-muted: #4b5563; --k-line: rgba(122, 108, 240, .35);
+  --k-btn: #f3723f; --k-btn-ink: #fff;
+  --k-glow: radial-gradient(70% 60% at 100% 0%, rgba(242, 106, 62, .38), transparent 70%),
+            radial-gradient(70% 60% at 0% 100%, rgba(122, 108, 240, .42), transparent 72%);
+}
+.card.brand-kofi h3, .card.brand-hendrix h3 { font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-stretch: 100%; letter-spacing: -0.03em; }
+/* Hamster Wheel: the dark bedroom, teal light and golden hamster from its own artwork */
+.brand-hamster {
+  --k-bg: #16211f; --k-ink: #fbfbf8; --k-muted: #b4c2bd; --k-line: #2f4a47;
+  --k-btn: #f0a83a; --k-btn-ink: #1d211f; --k-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 120' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='100' cy='70' r='56'/%3E%3Ccircle cx='100' cy='70' r='46'/%3E%3Cpath d='M146.0 70.0L156.0 70.0M145.3 78.0L155.1 79.7M143.2 85.7L152.6 89.2M139.8 93.0L148.5 98.0M135.2 99.6L142.9 106.0M129.6 105.2L136.0 112.9M123.0 109.8L128.0 118.5M115.7 113.2L119.2 122.6M108.0 115.3L109.7 125.1M100.0 116.0L100.0 126.0M92.0 115.3L90.3 125.1M84.3 113.2L80.8 122.6M77.0 109.8L72.0 118.5M70.4 105.2L64.0 112.9M64.8 99.6L57.1 106.0M60.2 93.0L51.5 98.0M56.8 85.7L47.4 89.2M54.7 78.0L44.9 79.7M54.0 70.0L44.0 70.0M54.7 62.0L44.9 60.3M56.8 54.3L47.4 50.8M60.2 47.0L51.5 42.0M64.8 40.4L57.1 34.0M70.4 34.8L64.0 27.1M77.0 30.2L72.0 21.5M84.3 26.8L80.8 17.4M92.0 24.7L90.3 14.9M100.0 24.0L100.0 14.0M108.0 24.7L109.7 14.9M115.7 26.8L119.2 17.4M123.0 30.2L128.0 21.5M129.6 34.8L136.0 27.1M135.2 40.4L142.9 34.0M139.8 47.0L148.5 42.0M143.2 54.3L152.6 50.8M145.3 62.0L155.1 60.3' stroke-width='2'/%3E%3Cpath d='M104.0 70.0L146.0 70.0M102.0 73.5L123.0 109.8M98.0 73.5L77.0 109.8M96.0 70.0L54.0 70.0M98.0 66.5L77.0 30.2M102.0 66.5L123.0 30.2'/%3E%3Ccircle cx='100' cy='70' r='4'/%3E%3C/svg%3E");
+  --k-glow: radial-gradient(80% 70% at 100% 100%, rgba(70, 190, 180, .38), transparent 72%);
+}
+/* Hendrix: plain paper and one blue, like the app */
+.brand-hendrix {
+  --k-bg: #ffffff; --k-ink: #191919; --k-muted: #5f5f5f; --k-line: #d5d5d5;
+  --k-btn: #257de0; --k-btn-ink: #fff; --k-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 120' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M8 96C40 92 62 84 84 70'/%3E%3Cpath d='M84 70C108 54 130 34 154 8M84 70C110 60 134 50 154 44M84 70C110 70 134 78 154 84'/%3E%3Cpath d='M84 70C108 54 130 34 154 8V84C134 78 110 70 84 70Z' fill='%23000' fill-opacity='.25' stroke='none'/%3E%3Ccircle cx='84' cy='70' r='4' fill='%23000'/%3E%3C/svg%3E");
+}
+/* Chaos Arena: the ocean and yellow from its attack map */
+.brand-chaos {
+  --k-bg: #1d2b86; --k-ink: #ffffff; --k-muted: #cdd3ff; --k-line: #3a4cb8;
+  --k-btn: #ffbe2e; --k-btn-ink: #141a4a; --k-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 120' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M4 70C40 10 90 14 124 84M30 112C50 70 90 60 124 84M66 6C96 14 118 44 124 84M156 30C146 44 132 62 124 84' stroke-dasharray='1 7'/%3E%3Ccircle cx='124' cy='84' r='7' fill='%23000'/%3E%3Ccircle cx='124' cy='84' r='16'/%3E%3Ccircle cx='4' cy='70' r='3' fill='%23000'/%3E%3Ccircle cx='30' cy='112' r='3' fill='%23000'/%3E%3Ccircle cx='66' cy='6' r='3' fill='%23000'/%3E%3Ccircle cx='156' cy='30' r='3' fill='%23000'/%3E%3C/svg%3E");
+}
+/* Kubernetes blue, with Argo CD orange glowing in the corner */
+.brand-k8s {
+  --k-bg: #eaf0fd; --k-ink: #10244f; --k-muted: #46587f; --k-line: #b5c8f5;
+  --k-btn: #2c63d6; --k-btn-ink: #fff; --k-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 120' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='104' cy='66' r='34'/%3E%3Ccircle cx='104' cy='66' r='7'/%3E%3Cpath d='M104.0 59.0L104.0 18.0M109.5 61.6L141.5 36.1M110.8 67.6L150.8 76.7M107.0 72.3L124.8 109.2M101.0 72.3L83.2 109.2M97.2 67.6L57.2 76.7M98.5 61.6L66.5 36.1'/%3E%3C/svg%3E");
+  --k-glow: radial-gradient(60% 50% at 100% 0%, rgba(239, 123, 77, .28), transparent 72%);
+}
+/* Music App: near-black and violet, its default look */
+.brand-music {
+  --k-bg: #0b0f19; --k-ink: #f9fafb; --k-muted: #cbd5e1; --k-line: #37305f;
+  --k-btn: #a78bfa; --k-btn-ink: #0b0f19; --k-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 120' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Cpath stroke-width='6' d='M8 51V69M20 40V80M32 28V92M44 45V75M56 19V101M68 10V110M80 32V88M92 16V104M104 38V82M116 25V95M128 47V73M140 35V85M152 52V68'/%3E%3C/svg%3E");
+  --k-glow: radial-gradient(80% 70% at 0% 0%, rgba(139, 92, 246, .42), transparent 72%);
+}
+/* Python blue and yellow */
+.brand-python {
+  --k-bg: #fff6d1; --k-ink: #16324a; --k-muted: #4c5f6e; --k-line: #ecd987;
+  --k-btn: #306998; --k-btn-ink: #fff; --k-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 120' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='58' cy='60' r='28'/%3E%3Ccircle cx='58' cy='60' r='9'/%3E%3Cpath d='M86 60H150V82M130 60V76'/%3E%3C/svg%3E");
+}
+/* Ubuntu aubergine and orange */
+.brand-linux {
+  --k-bg: #2c001e; --k-ink: #ffffff; --k-muted: #dcc6d5; --k-line: #5e2750;
+  --k-btn: #f0723c; --k-btn-ink: #2c001e; --k-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 120' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Cpath stroke-width='9' d='M40 26L82 60L40 94M92 96H146'/%3E%3C/svg%3E");
+}
+/* The light cards switch to a dark version in dark themes */
+:is([data-theme="dark"], [data-theme="terminal"], [data-theme="contrast"], [data-theme="blueprint"]) .brand-kofi {
+  --k-bg: #0d1111; --k-ink: #f4f5f5; --k-muted: #9ba3a0; --k-line: rgba(127, 229, 179, .3);
+  --k-btn: #7fe5b3; --k-btn-ink: #0d1111;
+  --k-glow: radial-gradient(70% 60% at 100% 0%, rgba(127, 229, 179, .22), transparent 70%),
+            radial-gradient(70% 60% at 0% 100%, rgba(232, 222, 140, .16), transparent 70%);
+}
+:is([data-theme="dark"], [data-theme="terminal"], [data-theme="contrast"], [data-theme="blueprint"]) .brand-hendrix {
+  --k-bg: #191919; --k-ink: #efefef; --k-muted: #ababab; --k-line: #3d3d3d; --k-btn: #5aa5f5; --k-btn-ink: #111;
+}
+:is([data-theme="dark"], [data-theme="terminal"], [data-theme="contrast"], [data-theme="blueprint"]) .brand-k8s {
+  --k-bg: #0f1d40; --k-ink: #eef3ff; --k-muted: #b4c4ea; --k-line: #2f4c94; --k-btn: #7ea6ff; --k-btn-ink: #0f1d40;
+}
+:is([data-theme="dark"], [data-theme="terminal"], [data-theme="contrast"], [data-theme="blueprint"]) .brand-python {
+  --k-bg: #12283a; --k-ink: #f3f7fa; --k-muted: #b3c6d4; --k-line: #2f5878; --k-btn: #ffd43b; --k-btn-ink: #12283a;
+}
 
 .foot-links { display: flex; gap: 18px; }
 
@@ -667,19 +733,23 @@ main > section:first-child { border-top: 0; }
 
 /* ============ Small screens ============ */
 @media (max-width: 720px) {
-  :root { --main-w: 300px; --main-h: 360px; --gap: 24px; }
+  :root { --main-w: 300px; --main-h: 385px; --gap: 24px; }
   body { font-size: 16px; }
   .card { padding: 22px; }
   .card h3 { font-size: 25px; }
   .about-body { grid-template-columns: 1fr; }
   .section-head h1 { font-size: 10vw; }
+  .dots { gap: 5px; }
+  .dots button { width: 10px; }
+  .dots button[aria-selected="true"] { width: 22px; }
+  .carousel-foot { gap: 14px; }
   .contact-email { font-size: 5.6vw; font-stretch: 100%; overflow-wrap: normal; }
   .photo { width: 180px; order: -1; }
   .photo-placeholder { font-size: 72px; }
   .top-link { display: none; }
   .theme-label { display: none; }
   .display-panel { width: min(340px, calc(100vw - 40px)); }
-  .carousel.layout-diagonal { --main-w: 290px; --main-h: 330px; height: 660px; }
+  .carousel.layout-diagonal { --main-w: 290px; --main-h: 385px; height: 730px; }
   .carousel.shape-circle .card { --main-h: 300px; height: 300px; margin-top: -150px; padding: calc(var(--main-h) * .14); }
   .carousel.layout-diagonal.shape-circle .card { --main-h: 310px; height: 310px; margin-top: -155px; }
   .shape-circle .card h3 { font-size: 21px; }

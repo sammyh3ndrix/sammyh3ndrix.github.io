@@ -33,3 +33,9 @@ for 10 minutes, so without it visitors can get a new page running old scripts.
 
 Push to the `staging` branch to see a change on the Linux lab first, at http://portfolio.localhost:8088.
 Merge `staging` into `main` to publish it.
+
+## The NHI page
+
+`nhi.html`, `nhi.js`, `nhi.css` and the pictures in `nhi/` are the Hamster Wheel page, copied from the
+hamster-wheel project and changed to run its simulated agents in the browser. Changes made there do not
+show up here until they are copied over.
