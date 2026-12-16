@@ -28,3 +28,8 @@ Then open http://localhost:5173
 
 Raise the `?v=` number on the script and stylesheet links in every HTML file. Browsers keep old copies
 for 10 minutes, so without it visitors can get a new page running old scripts.
+
+## Staging
+
+Push to the `staging` branch to see a change on the Linux lab first, at http://portfolio.localhost:8088.
+Merge `staging` into `main` to publish it.
