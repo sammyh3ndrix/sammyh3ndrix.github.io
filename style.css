@@ -397,6 +397,8 @@ main > section:first-child { border-top: 0; }
 }
 .track { position: absolute; inset: 0; }
 .track.no-anim .card, .track.no-anim .card * { transition: none !important; }
+/* While drifting, carousel.js sets the position every frame, so CSS must not animate it too */
+.track.is-drifting .card { transition: border-color .2s; }
 
 .card {
   position: absolute;
@@ -477,6 +479,14 @@ main > section:first-child { border-top: 0; }
 .dots button[aria-selected="true"] { width: 32px; background: var(--ink); }
 .counter { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; min-width: 4.5em; }
 
+.drift-btn {
+  width: 36px; height: 36px; display: grid; place-items: center;
+  background: none; border: 0; border-radius: var(--radius); color: var(--muted); cursor: pointer;
+}
+.drift-btn:hover { color: var(--ink); }
+.drift-btn svg { width: 18px; height: 18px; fill: currentColor; }
+.drift-btn:not(.is-paused) .i-play, .drift-btn.is-paused .i-pause { display: none; }
+
 /* Diagonal layout: bigger cards */
 .carousel.layout-diagonal { --main-w: 460px; --main-h: 420px; height: 720px; }
 
@@ -512,7 +522,7 @@ main > section:first-child { border-top: 0; }
 .carousel.layout-grid .card:hover { border-color: var(--ink); }
 .layout-grid .card p, .layout-grid .card .cta { opacity: 1; }
 .carousel.layout-grid.shape-circle .card { aspect-ratio: 1; min-height: 0; padding: 15%; }
-.is-grid .nav, .is-grid .dots, .is-grid .counter { display: none; }
+.is-grid .nav, .is-grid .dots, .is-grid .counter, .is-grid .drift-btn { display: none; }
 .is-grid .carousel-foot { padding-top: 0; }
 
 /* Kofi card: Kofi's brand colours from kofi.emekahq.com */
@@ -707,6 +717,7 @@ main > section:first-child { border-top: 0; }
   .creds { grid-template-columns: 1fr; gap: 28px; }
   .cert-list { columns: 1; }
   .earlier li { flex-direction: column; gap: 0; }
+  .section-head h1 { font-size: 10vw; }
   .contact-email { font-size: 5.6vw; font-stretch: 100%; overflow-wrap: normal; }
   .photo { width: 180px; order: -1; }
   .photo-placeholder { font-size: 72px; }

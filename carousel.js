@@ -6,7 +6,8 @@
   const counter = document.getElementById("counter");
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const n = PROJECTS.length;
-  let active = 0;
+  let pos = 0;    // where the carousel is; 2.5 means halfway between cards 2 and 3
+  let active = 0; // the card nearest the centre
   let spinTurns = 0; // grows by one full turn each time you move (when Motion is Spin)
 
   // ---------- View settings (saved between visits) ----------
@@ -103,41 +104,119 @@
       return;
     }
 
-    const w = cards[0].offsetWidth;   // un-transformed size of a card
-    const h = cards[0].offsetHeight;
-    const mobile = window.innerWidth < 720;
-    const place = view.layout === "diagonal" ? diagonal : horizontal;
+    measure();
+    paint();
+  }
+
+  // Sizes only change with the window or the view settings, so read them once, not every frame.
+  let size = null;
+  function measure() {
+    size = {
+      w: cards[0].offsetWidth,   // un-transformed size of a card
+      h: cards[0].offsetHeight,
+      mobile: window.innerWidth < 720,
+      place: view.layout === "diagonal" ? diagonal : horizontal,
+    };
+  }
+
+  // Draws the cards at `pos`. Between two cards, blends the two resting places.
+  function paint() {
+    const { w, h, mobile, place } = size;
     const spin = spinTurns * 360;
+    active = Math.round(pos) % n;
 
     cards.forEach((card, i) => {
       // Shortest signed distance around the loop
-      let d = (i - active + n) % n;
+      let d = (((i - pos) % n) + n) % n;
       if (d > n / 2) d -= n;
-      const abs = Math.abs(d);
-      const p = place(d, abs, w, h, mobile);
+      const sign = Math.sign(d), abs = Math.abs(d), near = Math.floor(abs), t = abs - near;
+      const a = place(sign * near, near, w, h, mobile);
+      const b = t ? place(sign * (near + 1), near + 1, w, h, mobile) : a;
+      const mix = k => a[k] + (b[k] - a[k]) * t;
+      const o = mix("o");
       card.style.transform =
-        `perspective(1400px) translate(${p.x}px, ${p.y}px) rotateY(${spin}deg) scale(${p.s})`;
-      card.style.opacity = p.o;
-      card.style.pointerEvents = p.visible ? "auto" : "none";
-      card.style.zIndex = 10 - abs;
-      card.classList.toggle("is-active", abs === 0);
-      card.tabIndex = abs === 0 ? 0 : -1;
-      card.setAttribute("aria-hidden", p.visible ? "false" : "true");
+        `perspective(1400px) translate(${mix("x")}px, ${mix("y")}px) rotateY(${spin}deg) scale(${mix("s")})`;
+      card.style.opacity = o;
+      card.style.pointerEvents = o > 0.2 ? "auto" : "none";
+      card.style.zIndex = 10 - Math.round(abs);
+      card.classList.toggle("is-active", i === active);
+      card.tabIndex = i === active ? 0 : -1;
+      card.setAttribute("aria-hidden", o > 0.2 ? "false" : "true");
     });
     dots.forEach((dot, i) => dot.setAttribute("aria-selected", i === active ? "true" : "false"));
-    counter.textContent = `${active + 1} of ${n}`;
+    const label = `${active + 1} of ${n}`;
+    if (counter.textContent !== label) counter.textContent = label;
   }
 
   function go(i) {
     if (view.layout === "grid") return;
     const target = (i + n) % n;
-    if (target === active) return;
     let d = (target - active + n) % n;
     if (d > n / 2) d -= n;
-    if (view.motion === "spin" && !reduceMotion.matches) spinTurns += Math.sign(d);
-    active = target;
-    layout();
+    if (d && view.motion === "spin" && !reduceMotion.matches) spinTurns += Math.sign(d);
+    stopDrift(AFTER_CLICK);
+    counter.setAttribute("aria-live", "polite");
+    pos = target;
+    paint();
   }
+
+  // ---------- Slow drift ----------
+  const SECONDS_PER_CARD = 8;
+  const AFTER_CLICK = 4000;  // ms to rest on a card someone picked (longer than the move itself)
+  const canHover = matchMedia("(hover: hover)");
+  const driftBtn = document.getElementById("drift-btn");
+  let drift = !reduceMotion.matches;
+  try {
+    const saved = localStorage.getItem("projectDrift");
+    if (saved) drift = saved === "on";
+  } catch (e) {}
+  let speed = 0;       // 0 to 1, eased so the cards never start or stop with a jerk
+  let restUntil = performance.now() + 2000;
+  let last = 0;
+  let touching = false;
+  let onScreen = true;
+  new IntersectionObserver(entries => { onScreen = entries[entries.length - 1].isIntersecting; }).observe(carousel);
+
+  function stopDrift(rest) {
+    speed = 0;
+    restUntil = performance.now() + rest;
+    track.classList.remove("is-drifting"); // turns the normal move animation back on
+  }
+
+  // Hold still while someone is reading, tabbing through, touching, or choosing display options.
+  function held() {
+    return touching || !panel.hidden ||
+      (canHover.matches && track.querySelector(".card:hover")) ||
+      carousel.querySelector(":focus-visible");
+  }
+
+  function tick(now) {
+    requestAnimationFrame(tick);
+    const dt = Math.min((now - last) / 1000, 0.1);
+    last = now;
+    if (view.layout === "grid" || !onScreen || now < restUntil) return;
+    const goal = drift && !held() ? 1 : 0;
+    speed += (goal - speed) * Math.min(1, dt * 4);
+    if (speed < 0.01) { speed = 0; return; }
+    if (!track.classList.contains("is-drifting")) {
+      track.classList.add("is-drifting");
+      counter.setAttribute("aria-live", "off"); // don't read out every card as it goes by
+    }
+    pos = (pos + dt * speed / SECONDS_PER_CARD) % n;
+    paint();
+  }
+
+  function showDrift() {
+    driftBtn.classList.toggle("is-paused", !drift);
+    driftBtn.setAttribute("aria-label", drift ? "Pause movement" : "Play movement");
+    driftBtn.title = drift ? "Pause" : "Play";
+  }
+  driftBtn.addEventListener("click", () => {
+    drift = !drift;
+    if (drift) restUntil = 0;
+    try { localStorage.setItem("projectDrift", drift ? "on" : "off"); } catch (e) {}
+    showDrift();
+  });
 
   // ---------- Apply settings ----------
   function withoutAnimation(fn) {
@@ -158,6 +237,8 @@
       if (b.dataset.set === "motion") b.disabled = grid;
     });
     document.getElementById("motion-note").hidden = !grid;
+    stopDrift(1500);
+    pos = active;
     if (animate) layout(); else withoutAnimation(layout);
   }
 
@@ -205,8 +286,11 @@
   let start = null;
   track.addEventListener("touchstart", e => {
     start = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    touching = true;
   }, { passive: true });
+  track.addEventListener("touchcancel", () => { touching = false; start = null; });
   track.addEventListener("touchend", e => {
+    touching = false;
     if (!start) return;
     const dx = e.changedTouches[0].clientX - start.x;
     const dy = e.changedTouches[0].clientY - start.y;
@@ -219,4 +303,6 @@
 
   // Place cards instantly on first load; animate only on later moves.
   applyView(false);
+  showDrift();
+  requestAnimationFrame(tick);
 })();
