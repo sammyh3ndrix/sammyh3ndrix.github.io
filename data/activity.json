@@ -1,11 +1,7 @@
 {
  "user": "sammyh3ndrix",
- "total": 331,
+ "total": 341,
  "weeks": [
-  {
-   "start": "2025-12-14",
-   "count": 0
-  },
   {
    "start": "2025-12-21",
    "count": 0
@@ -212,7 +208,11 @@
   },
   {
    "start": "2026-12-13",
-   "count": 25
+   "count": 35
+  },
+  {
+   "start": "2026-12-20",
+   "count": 0
   }
  ]
 }
